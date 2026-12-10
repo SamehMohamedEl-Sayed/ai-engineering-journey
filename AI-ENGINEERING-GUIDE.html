@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Engineering: 8-Week Guide</title>
+<!--
+  Interactive companion to AI-ENGINEERING-ROADMAP.md (the source of truth).
+  Plan data lives in the PLAN object below. When the roadmap changes, update PLAN
+  and bump PLAN.version. Your progress is stored in this browser's localStorage
+  (use Export/Import to move it between browsers).
+-->
+<style>
+:root{
+  --p1:#6366f1;--p2:#0ea5e9;--p3:#10b981;--p4:#f59e0b;--p5:#ec4899;--p6:#ef4444;--p7:#8b5cf6;
+  --radius:14px;--sidebar:260px;
+  --font:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:"Cascadia Code",Consolas,"SF Mono",monospace;
+}
+[data-theme="dark"]{
+  --bg:#0b1020;--bg2:#111833;--card:#151d3b;--card2:#1b2550;--line:#2a3566;
+  --text:#e7eaf6;--muted:#9aa3c7;--accent:#7c8cff;--ok:#22c55e;--warn:#f59e0b;--bad:#ef4444;
+  --shadow:0 10px 30px rgba(0,0,0,.35);
+}
+[data-theme="light"]{
+  --bg:#f4f6fb;--bg2:#ffffff;--card:#ffffff;--card2:#f0f3fa;--line:#dde3f0;
+  --text:#18203a;--muted:#5b6588;--accent:#4f5bd5;--ok:#16a34a;--warn:#d97706;--bad:#dc2626;
+  --shadow:0 8px 24px rgba(20,30,70,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.55;font-size:15px}
+a{color:var(--accent)}
+code{font-family:var(--mono);font-size:.9em;background:var(--card2);padding:1px 6px;border-radius:6px}
+button{font:inherit;cursor:pointer}
+input,textarea,select{font:inherit;color:var(--text);background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+textarea{width:100%;min-height:160px;resize:vertical}
+
+/* ---------- layout ---------- */
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;padding:12px 22px;
+  background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;white-space:nowrap}
+.logo{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:18px;
+  background:linear-gradient(135deg,var(--p1),var(--p5) 55%,var(--p4))}
+.topbar .spacer{flex:1}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;font-size:13px;font-weight:600;
+  background:var(--card2);border:1px solid var(--line);white-space:nowrap}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--text);padding:7px 12px;border-radius:10px;font-size:13px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.menu-btn{display:none}
+.layout{display:grid;grid-template-columns:var(--sidebar) 1fr;min-height:calc(100vh - 60px)}
+.sidebar{position:sticky;top:60px;height:calc(100vh - 60px);overflow:auto;padding:20px 14px;border-right:1px solid var(--line);background:var(--bg2)}
+.sidebar a{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;color:var(--muted);text-decoration:none;font-weight:500}
+.sidebar a:hover{background:var(--card2);color:var(--text)}
+.sidebar a.active{background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 22%,transparent),transparent);color:var(--text);box-shadow:inset 3px 0 0 var(--accent)}
+.sidebar .ring-wrap{display:flex;flex-direction:column;align-items:center;padding:14px 0 18px;border-bottom:1px solid var(--line);margin-bottom:12px}
+main{padding:28px clamp(16px,3vw,40px) 80px;max-width:1280px;width:100%}
+section{margin-bottom:56px}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+h1,h2,h3,h4{line-height:1.25;margin:0}
+h2{font-size:26px}
+h2 .num{color:var(--muted);font-weight:500;margin-right:8px}
+.sub{color:var(--muted);margin:6px 0 0}
+h3{font-size:18px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.tag{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600;margin:2px 4px 2px 0;
+  background:color-mix(in srgb,var(--c,var(--accent)) 18%,transparent);color:var(--c,var(--accent));border:1px solid color-mix(in srgb,var(--c,var(--accent)) 40%,transparent)}
+ul.clean{margin:6px 0 0;padding-left:18px}
+ul.clean li{margin:3px 0}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;border-radius:22px;padding:34px;color:#fff;
+  background:radial-gradient(1200px 400px at 10% -10%,rgba(255,255,255,.18),transparent),linear-gradient(120deg,var(--p1),var(--p5) 50%,var(--p4));box-shadow:var(--shadow)}
+.hero h1{font-size:clamp(26px,4vw,38px)}
+.hero p{max-width:760px;opacity:.95}
+.journey{display:grid;grid-template-columns:1fr auto 1fr;gap:18px;align-items:stretch;margin-top:22px}
+.journey .end{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:16px;padding:16px}
+.journey .arrow{display:grid;place-items:center;font-size:30px}
+.journey ul{margin:6px 0 0;padding-left:18px}
+.phase-strip{display:flex;height:12px;border-radius:999px;overflow:hidden;margin-top:22px;border:1px solid rgba(255,255,255,.35)}
+.phase-strip div{flex:var(--w)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:10px;font-size:13px}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c);margin-right:6px}
+
+/* ---------- stat tiles & bars ---------- */
+.stat{padding:16px 18px}
+.stat .v{font-size:28px;font-weight:700}
+.stat .l{color:var(--muted);font-size:13px}
+.bar{height:10px;border-radius:999px;background:var(--card2);overflow:hidden;border:1px solid var(--line)}
+.bar > i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--c,var(--accent)),color-mix(in srgb,var(--c,var(--accent)) 60%,#fff));transition:width .5s}
+
+/* ---------- roadmap weeks ---------- */
+details.week,details.x{border:1px solid var(--line);border-radius:var(--radius);background:var(--card);margin-bottom:12px;overflow:hidden}
+details.week > summary,details.x > summary{list-style:none;cursor:pointer;padding:16px 18px;display:flex;gap:14px;align-items:center}
+details > summary::-webkit-details-marker{display:none}
+.chev{margin-left:auto;transition:transform .2s;color:var(--muted)}
+details[open] > summary .chev{transform:rotate(90deg)}
+.wk-badge{flex:none;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-weight:800;color:#fff;background:var(--c)}
+.week-body{padding:4px 18px 18px;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.week-body h4{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:4px}
+.topic{margin:4px 0}
+.topic b{display:block}
+.topic span{color:var(--muted);font-size:13px}
+
+/* ---------- timeline ---------- */
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters .btn.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.timeline{position:relative;padding-left:28px}
+.timeline::before{content:"";position:absolute;left:10px;top:6px;bottom:6px;width:3px;border-radius:3px;background:linear-gradient(var(--p1),var(--p2),var(--p3),var(--p4),var(--p5),var(--p6),var(--p7))}
+.tl-item{position:relative;margin-bottom:14px}
+.tl-dot{position:absolute;left:-26px;top:20px;width:16px;height:16px;border-radius:50%;border:3px solid var(--c);background:var(--bg)}
+.tl-item.done .tl-dot{background:var(--c)}
+.tl-item.ongoing .tl-dot{box-shadow:0 0 0 5px color-mix(in srgb,var(--c) 30%,transparent);animation:pulse 1.8s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 9px color-mix(in srgb,var(--c) 10%,transparent)}}
+.tl-item details{border-left:4px solid var(--c)}
+.tl-head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;width:100%}
+.tl-head .aid{font-family:var(--mono);font-weight:700;color:var(--c)}
+.tl-head .title{font-weight:650;font-size:16px}
+.tl-head .mini{width:110px}
+.status{font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px}
+.status.done{background:color-mix(in srgb,var(--ok) 20%,transparent);color:var(--ok)}
+.status.ongoing{background:color-mix(in srgb,var(--accent) 22%,transparent);color:var(--accent)}
+.status.overdue{background:color-mix(in srgb,var(--bad) 20%,transparent);color:var(--bad)}
+.status.upcoming{background:var(--card2);color:var(--muted)}
+.tl-body{padding:0 18px 18px;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.tl-body h4{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 6px}
+.check{display:flex;gap:9px;align-items:flex-start;padding:5px 6px;border-radius:8px;cursor:pointer}
+.check:hover{background:var(--card2)}
+.check input{margin-top:4px;accent-color:var(--c,var(--accent));width:16px;height:16px;flex:none}
+.check.checked span{color:var(--muted);text-decoration:line-through}
+.accept{grid-column:1/-1;border-top:1px dashed var(--line);padding-top:10px}
+.challenge{grid-column:1/-1;background:var(--card2);border-radius:10px;padding:10px 12px;font-size:14px}
+
+/* ---------- stack map ---------- */
+.layer{display:grid;grid-template-columns:170px 1fr;gap:14px;align-items:center;padding:12px 14px;border-radius:14px;margin-bottom:10px;
+  background:linear-gradient(90deg,color-mix(in srgb,var(--c) 16%,transparent),transparent 70%);border:1px solid color-mix(in srgb,var(--c) 35%,var(--line))}
+.layer .lname{font-weight:700}
+.layer .lname small{display:block;font-weight:400;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:10px;padding:7px 11px;font-size:13.5px;display:flex;gap:7px;align-items:center}
+.chip:hover,.chip.sel{border-color:var(--c);box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 35%,transparent)}
+.flow-down{text-align:center;color:var(--muted);font-size:13px;margin:-4px 0 6px}
+.detail-panel{position:sticky;top:80px}
+.detail-panel .empty{color:var(--muted)}
+
+/* ---------- architecture diagrams ---------- */
+.arch{display:flex;align-items:stretch;gap:0;overflow-x:auto;padding:6px 2px 10px}
+.lane{flex:1 1 0;min-width:150px;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px}
+.lane .ln{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:700;margin-bottom:8px}
+.node{background:var(--card);border:1px solid color-mix(in srgb,var(--c) 45%,var(--line));border-left:4px solid var(--c);border-radius:8px;padding:6px 9px;font-size:13px;margin-bottom:6px}
+.link{flex:none;display:grid;place-items:center;width:44px;color:var(--muted);font-size:11px;text-align:center}
+.link b{display:block;font-size:20px;color:var(--c)}
+
+/* ---------- knowledge map ---------- */
+.kgroup h3{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+.knode{border-top:4px solid var(--c)}
+.knode summary{display:flex;align-items:center;gap:10px}
+.rating{display:flex;gap:4px;margin-top:8px}
+.rating button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:var(--card2);color:var(--muted);font-weight:700;font-size:12px}
+.rating button.on{background:var(--c);color:#fff;border-color:var(--c)}
+
+/* ---------- dashboard ---------- */
+.ring{--p:0;width:120px;height:120px;border-radius:50%;display:grid;place-items:center;
+  background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--card2) 0)}
+.ring::before{content:"";grid-area:1/1;width:92px;height:92px;border-radius:50%;background:var(--bg2)}
+.ring span{grid-area:1/1;font-weight:800;font-size:22px;z-index:1}
+.sidebar .ring{width:96px;height:96px}
+.sidebar .ring::before{width:72px;height:72px}
+.sidebar .ring span{font-size:18px}
+.weeks-row{display:grid;grid-template-columns:repeat(8,1fr);gap:8px}
+.wk{border-radius:10px;padding:10px 6px;text-align:center;border:1px solid var(--line);background:var(--card2)}
+.wk b{display:block;font-size:18px}
+.wk.done{background:color-mix(in srgb,var(--ok) 20%,transparent);border-color:var(--ok)}
+.wk.current{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 35%,transparent)}
+.list-row{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.list-row:last-child{border-bottom:0}
+.list-row .grow{flex:1}
+.x-btn{border:0;background:transparent;color:var(--muted);font-size:16px}
+.x-btn:hover{color:var(--bad)}
+.add-row{display:flex;gap:8px;margin-top:10px}
+.add-row input{flex:1}
+.saved{font-size:12px;color:var(--ok);opacity:0;transition:opacity .3s}
+.saved.show{opacity:1}
+
+/* ---------- ideas ---------- */
+.idea{display:flex;gap:8px;align-items:flex-start;background:var(--card2);border-radius:10px;padding:8px 10px;margin-bottom:8px;font-size:14px}
+.idea .grow{flex:1}
+.idea.seed{border:1px dashed var(--line);background:transparent}
+
+footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:16px}
+
+/* ---------- responsive ---------- */
+@media (max-width: 900px){
+  .layout{grid-template-columns:1fr}
+  .sidebar{position:fixed;left:0;top:60px;width:min(300px,85vw);transform:translateX(-105%);transition:transform .25s;z-index:30;box-shadow:var(--shadow)}
+  .sidebar.open{transform:none}
+  .menu-btn{display:inline-flex}
+  .journey{grid-template-columns:1fr}
+  .journey .arrow{transform:rotate(90deg)}
+  .layer{grid-template-columns:1fr}
+  .arch{flex-direction:column}
+  .link{width:auto;height:34px}
+  .link b{transform:rotate(90deg)}
+  .weeks-row{grid-template-columns:repeat(4,1fr)}
+  .topbar .hide-sm{display:none}
+  .detail-panel{position:static}
+}
+@media print{.sidebar,.topbar{display:none}.layout{display:block}details{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <button class="btn menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+  <div class="brand"><div class="logo">🧠</div><span>AI Engineering</span></div>
+  <span class="pill hide-sm" id="dayPill">Day –</span>
+  <span class="pill hide-sm" id="phasePill">Phase –</span>
+  <div class="spacer"></div>
+  <button class="btn hide-sm" id="exportBtn" title="Download your progress as JSON">⬇ Export</button>
+  <button class="btn hide-sm" id="importBtn" title="Load progress from a JSON file">⬆ Import</button>
+  <input type="file" id="importFile" accept="application/json" hidden>
+  <button class="btn" id="themeBtn" aria-label="Toggle dark/light theme">🌓</button>
+</header>
+
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Sections">
+    <div class="ring-wrap">
+      <div class="ring" id="sideRing"><span>0%</span></div>
+      <div class="small muted" style="margin-top:8px">overall progress</div>
+    </div>
+    <a href="#overview">🧭 Journey overview</a>
+    <a href="#roadmap">🗺️ Learning roadmap</a>
+    <a href="#timeline">📅 3-day assignments</a>
+    <a href="#stack">🧩 Technology stack</a>
+    <a href="#projects">🏗️ Hands-on projects</a>
+    <a href="#knowledge">🕸️ Knowledge map</a>
+    <a href="#dashboard">📊 Progress dashboard</a>
+    <a href="#ideas">💡 Brainstorming</a>
+    <div class="small muted" style="padding:16px 12px 0">
+      Plan: <a href="AI-ENGINEERING-ROADMAP.md">ROADMAP</a> · <a href="AI-ENGINEERING-PROGRESS.md">PROGRESS</a><br><a href="AI-ENGINEERING-DECISIONS.md">DECISIONS</a> · <a href="AI-ENGINEERING-RESOURCES.md">RESOURCES</a><br>
+      Plan version <span id="planVersion"></span>
+    </div>
+  </nav>
+
+  <main>
+    <!-- 1. OVERVIEW -->
+    <section id="overview">
+      <div class="hero">
+        <div class="small" style="opacity:.85;font-weight:600;letter-spacing:.08em">8-WEEK INTENSIVE · 56 DAYS · <span id="heroDates"></span></div>
+        <h1>From Senior .NET Engineer to AI Engineer</h1>
+        <p>A hands-on program: LLM internals, LLM application engineering, RAG, agents and multi-agent systems, MCP,
+          and production AI (evaluation, observability, security, deployment). Five portfolio projects, .NET and Python working together.</p>
+        <div class="journey">
+          <div class="end">
+            <b>📍 Starting point</b>
+            <ul>
+              <li>12+ years C#/.NET, ASP.NET Core</li>
+              <li>Microservices, DDD, Clean Architecture</li>
+              <li>RabbitMQ, Redis, SQL Server, EF Core</li>
+              <li>Docker, Kubernetes, CI/CD, observability</li>
+            </ul>
+          </div>
+          <div class="arrow">➜</div>
+          <div class="end">
+            <b>🎯 Target</b>
+            <ul>
+              <li>Design & build custom agents and multi-agent systems</li>
+              <li>Enterprise-grade RAG with measured quality</li>
+              <li>AI services integrated into .NET microservices</li>
+              <li>Deploy, monitor, secure and evaluate AI in production</li>
+            </ul>
+          </div>
+        </div>
+        <div class="phase-strip" id="phaseStrip"></div>
+        <div class="legend" id="phaseLegend"></div>
+      </div>
+
+      <div class="grid g4" style="margin-top:18px" id="overviewStats"></div>
+
+      <div class="grid g2" style="margin-top:18px">
+        <div class="card">
+          <h3>🏁 Expected skills & outcomes</h3>
+          <ul class="clean" id="outcomes"></ul>
+        </div>
+        <div class="card">
+          <h3>⚖️ How the time is split</h3>
+          <div style="margin-top:10px" id="splitBars"></div>
+          <p class="small muted" style="margin-bottom:0">Every 3 days: concepts + guided build → independent build → tests, failure scenarios, review.</p>
+          <h3 style="margin-top:16px">💼 Target roles</h3>
+          <div style="margin-top:6px" id="roles"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ROADMAP -->
+    <section id="roadmap">
+      <div class="section-head">
+        <div><h2><span class="num">02</span>Complete learning roadmap</h2>
+          <p class="sub">Week by week: topics, objectives, technologies and deliverables. Click a week to expand.</p></div>
+        <div class="filters"><button class="btn" id="expandWeeks">Expand all</button><button class="btn" id="collapseWeeks">Collapse all</button></div>
+      </div>
+      <div id="weeks"></div>
+    </section>
+
+    <!-- 3. TIMELINE -->
+    <section id="timeline">
+      <div class="section-head">
+        <div><h2><span class="num">03</span>Three-day assignment timeline</h2>
+          <p class="sub">Tick tasks as you finish them. An assignment counts as complete only when the mentor review is ticked.</p></div>
+        <div class="filters" id="tlFilters">
+          <button class="btn on" data-f="all">All</button>
+          <button class="btn" data-f="ongoing">Ongoing</button>
+          <button class="btn" data-f="upcoming">Upcoming</button>
+          <button class="btn" data-f="done">Completed</button>
+        </div>
+      </div>
+      <div class="timeline" id="tl"></div>
+    </section>
+
+    <!-- 4. STACK -->
+    <section id="stack">
+      <div class="section-head">
+        <div><h2><span class="num">04</span>Technology stack map</h2>
+          <p class="sub">How the pieces connect, from the user's request down to the model and data. Click any technology.</p></div>
+      </div>
+      <div class="grid" style="grid-template-columns:minmax(0,2fr) minmax(260px,1fr);align-items:start" id="stackGrid">
+        <div id="layers"></div>
+        <div class="card detail-panel" id="stackDetail"><div class="empty">👈 Select a technology to see what it does, why we chose it, and how it connects to the rest.</div></div>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <h3>🔌 How .NET and Python talk to each other</h3>
+        <div class="grid g3" style="margin-top:10px" id="interop"></div>
+      </div>
+    </section>
+
+    <!-- 5. PROJECTS -->
+    <section id="projects">
+      <div class="section-head">
+        <div><h2><span class="num">05</span>Hands-on projects</h2>
+          <p class="sub">Five projects, each building on the previous one. Milestone status comes from the assignment checkboxes.</p></div>
+      </div>
+      <div id="projectList"></div>
+    </section>
+
+    <!-- 6. KNOWLEDGE -->
+    <section id="knowledge">
+      <div class="section-head">
+        <div><h2><span class="num">06</span>AI engineering knowledge map</h2>
+          <p class="sub">Core concepts, how they relate to what you already know, and where you learn them. Rate yourself 0–4 as you go.</p></div>
+        <div class="small muted">0 none · 1 aware · 2 with help · 3 independent · 4 can design & teach</div>
+      </div>
+      <div id="kmap"></div>
+    </section>
+
+    <!-- 7. DASHBOARD -->
+    <section id="dashboard">
+      <div class="section-head">
+        <div><h2><span class="num">07</span>Progress dashboard</h2>
+          <p class="sub">Live from your checkboxes and the program calendar.</p></div>
+      </div>
+      <div class="grid g4" id="dashStats"></div>
+      <div class="card" style="margin-top:16px">
+        <h3>📆 Weeks</h3>
+        <div class="weeks-row" style="margin-top:12px" id="weeksRow"></div>
+      </div>
+      <div class="grid g2" style="margin-top:16px">
+        <div class="card">
+          <h3>⏭️ Upcoming milestones</h3>
+          <div id="upcoming" style="margin-top:8px"></div>
+        </div>
+        <div class="card">
+          <h3>📈 Progress by phase</h3>
+          <div id="phaseBars" style="margin-top:10px"></div>
+        </div>
+      </div>
+      <div class="grid g2" style="margin-top:16px">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center"><h3>📝 Personal notes</h3><span class="saved" id="notesSaved">saved ✓</span></div>
+          <p class="small muted">Saved automatically in this browser.</p>
+          <textarea id="notes" placeholder="Insights, aha-moments, things to revisit…"></textarea>
+        </div>
+        <div class="card">
+          <h3>❓ Technical questions</h3>
+          <p class="small muted">Park questions here and bring them to the next mentor session. Tick when answered.</p>
+          <div id="questions"></div>
+          <div class="add-row"><input id="qInput" placeholder="e.g. Why does HNSW recall drop with filters?"><button class="btn primary" id="qAdd">Add</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. IDEAS -->
+    <section id="ideas">
+      <div class="section-head">
+        <div><h2><span class="num">08</span>Brainstorming & future ideas</h2>
+          <p class="sub">Dashed cards are suggestions. Add your own; everything is saved locally.</p></div>
+      </div>
+      <div class="grid g2" id="ideaBoards"></div>
+    </section>
+
+    <footer>
+      Companion to <code>AI-ENGINEERING-ROADMAP.md</code>. Progress is stored in this browser's localStorage. Use Export to back it up.
+      <button class="btn" id="resetBtn" style="margin-left:10px">Reset my progress</button>
+    </footer>
+  </main>
+</div>
+
+<script>
+"use strict";
+/* =====================================================================
+   PLAN DATA: keep in sync with AI-ENGINEERING-ROADMAP.md (sections 3-5) and AI-ENGINEERING-PROGRESS.md
+   ===================================================================== */
+const PLAN = {
+  version: "2026-12-10",
+  start: "2026-12-11",
+  days: 56,
+  phases: {
+    P1: { name: "AI foundations",            color: "var(--p1)", icon: "🧬" },
+    P2: { name: "Python for AI engineers",   color: "var(--p2)", icon: "🐍" },
+    P3: { name: "LLM application engineering", color: "var(--p3)", icon: "💬" },
+    P4: { name: "RAG",                        color: "var(--p4)", icon: "📚" },
+    P5: { name: "Agents & agentic systems",   color: "var(--p5)", icon: "🤖" },
+    P6: { name: "Production AI engineering",  color: "var(--p6)", icon: "🚀" },
+    P7: { name: "Advanced & portfolio",       color: "var(--p7)", icon: "🎓" }
+  },
+  outcomes: [
+    "Design and build custom AI agents independently, from scratch or with LangGraph",
+    "Build enterprise-grade RAG with hybrid search, reranking, citations and measured quality",
+    "Integrate AI capabilities into .NET microservices (HTTP/SSE, RabbitMQ, MCP)",
+    "Design agentic workflows and multi-agent systems with human-in-the-loop",
+    "Explain LLM internals and choose models on quality/latency/cost evidence",
+    "Work confidently in typed, async Python (FastAPI, Pydantic, pytest)",
+    "Deploy, trace, evaluate and secure AI applications",
+    "Discuss AI architecture trade-offs in interviews, backed by a GitHub portfolio"
+  ],
+  roles: ["AI Engineer", "Senior AI Engineer", "AI Application Architect", "Agentic AI Engineer", "AI Solutions Architect"],
+  split: [["Theory", 30, "var(--p1)"], ["Hands-on implementation", 60, "var(--p3)"], ["Review, testing, improving", 10, "var(--p4)"]],
+
+  weeks: [
+    { n: 1, days: "1–7", phases: ["P1", "P2"], title: "LLM internals & Python for .NET engineers",
+      milestone: "You can explain token → logits → sample end to end; llmkit async client library tested; local + cloud models callable.",
+      topics: [
+        ["AI / ML / DL / GenAI", "Where LLMs sit; what 'training' vs 'inference' means for an engineer"],
+        ["How LLMs work", "Tokenization (BPE), embeddings, self-attention, transformer blocks, logits"],
+        ["Context & inference", "Context windows, KV cache, prefill vs decode, latency anatomy"],
+        ["Sampling", "Temperature, top-p, top-k, seeds, logprobs, determinism limits"],
+        ["Model selection", "Open-weight vs commercial, sizes, benchmarks, local models with Ollama"],
+        ["Python essentials", "uv, venvs, typing, Pydantic v2, asyncio, httpx, pytest, ruff, pyright"]
+      ],
+      objectives: ["Working toolchain", "Accurate mental model of the forward pass", "Idiomatic typed async Python"],
+      tech: ["uv", "Python 3.12", "Ollama", "tiktoken", "tokenizers", "Pydantic", "httpx", "pytest"],
+      deliverables: ["experiments/llm-internals + FINDINGS.md", "packages/llmkit with tests"] },
+    { n: 2, days: "8–14", phases: ["P3"], title: "LLM application engineering: P1 AI Chat API",
+      milestone: "P1 AI Chat API complete: streaming, history, structured output, tools, retries, cost tracking, .NET client.",
+      topics: [
+        ["Provider APIs", "OpenAI & Anthropic messages APIs, differences, usage accounting"],
+        ["Prompt engineering", "System prompts, few-shot, prompt versioning, templates"],
+        ["Structured outputs", "JSON schema, Pydantic validation, repair/retry"],
+        ["Tool calling", "Function schemas, parallel calls, tool results, safety"],
+        ["Streaming", "SSE, deltas, cancellation, backpressure"],
+        ["Context & memory", "History strategies: window, token budget, rolling summary"],
+        ["Resilience & cost", "Retries, rate limits (429), budgets, token optimisation"],
+        ["FastAPI ↔ .NET", "OpenAPI contracts, typed HttpClient, SSE consumption"]
+      ],
+      objectives: ["Production-shaped chat API", ".NET ↔ Python integration pattern"],
+      tech: ["FastAPI", "OpenAI SDK", "Anthropic SDK", "SQLAlchemy 2", "Postgres", "Redis", "ASP.NET Core"],
+      deliverables: ["projects/01-ai-chat-api (Python service + .NET BFF)", "ADR: history strategy", "ADR: gRPC vs HTTP/SSE"] },
+    { n: 3, days: "15–21", phases: ["P4"], title: "RAG: P2 Enterprise RAG Assistant",
+      milestone: "P2 RAG Assistant complete: hybrid search, reranking, citations, measured retrieval quality.",
+      topics: [
+        ["Embeddings", "What they capture, dimensions, distance metrics, model choice (MTEB)"],
+        ["Vector search", "ANN indexes: HNSW vs IVFFlat, recall/latency trade-off"],
+        ["Ingestion", "PDF/DOCX parsing, chunking strategies, metadata, idempotency"],
+        ["Retrieval", "Semantic, lexical (FTS/BM25), hybrid with RRF, metadata/ACL filters"],
+        ["Reranking", "Cross-encoders, top-k funnel"],
+        ["Generation", "Grounded answers, citations, 'I don't know' policy"],
+        ["Evaluation", "recall@k, MRR, faithfulness, golden datasets, LLM-as-judge"]
+      ],
+      objectives: ["Build RAG you can measure", "Know where RAG fails and why"],
+      tech: ["pgvector", "Postgres FTS", "Qdrant", "nomic-embed-text", "bge-reranker", "RabbitMQ", "Ragas"],
+      deliverables: ["projects/02-enterprise-rag", "pgvector vs Qdrant note", "Eval report before/after tuning"] },
+    { n: 4, days: "22–28", phases: ["P5"], title: "Agents I: the loop, memory, planning",
+      milestone: "Agent loop from scratch with tools, memory and planning; the same agent rebuilt in LangGraph.",
+      topics: [
+        ["What an agent is", "LLM + tools + loop + state + stop condition; workflows vs agents"],
+        ["Execution loop", "ReAct, tool registry, JSON schema from types, budgets"],
+        ["Tools", "SQL (read-only), REST APIs, RAG search, error feedback"],
+        ["Memory", "Short-term vs long-term; episodic & semantic memory; write policies"],
+        ["Planning", "Plan-and-execute, reflection, re-planning"],
+        ["State", "Checkpointing, resumability, idempotent tools"]
+      ],
+      objectives: ["Understand the loop before any framework", "Critically review AgentSystem's design"],
+      tech: ["Python", "OpenAI / Anthropic tool calling", "Postgres", "pgvector", "LangGraph"],
+      deliverables: ["projects/03-custom-ai-agent core", "AgentSystem critique (1 page)"] },
+    { n: 5, days: "29–35", phases: ["P5"], title: "Agents II: frameworks, MCP, security",
+      milestone: "P3 Custom Agent complete; MCP servers in Python + C#; permission model; multi-agent design started.",
+      topics: [
+        ["Frameworks", "LangGraph, Semantic Kernel / Microsoft Agent Framework, OpenAI Agents SDK"],
+        ["Build vs buy", "When a framework pays for itself, and when it doesn't"],
+        ["MCP", "Host/client/server, tools/resources/prompts, stdio & Streamable HTTP"],
+        ["Agent security", "Least privilege, identity propagation, confirmations, indirect prompt injection"],
+        ["Human-in-the-loop", "Interrupts, approvals, edit-and-resume"]
+      ],
+      objectives: ["Choose a framework on evidence", "Expose enterprise systems safely to agents"],
+      tech: ["LangGraph", "Semantic Kernel", "Microsoft.Extensions.AI", "MCP Python SDK", "MCP C# SDK"],
+      deliverables: ["P3 complete", "ADR: scratch vs LangGraph vs .NET", "2 MCP servers"] },
+    { n: 6, days: "36–42", phases: ["P5", "P6"], title: "Multi-agent systems & observability",
+      milestone: "P4 Multi-Agent complete with HITL; tracing + eval pipeline running.",
+      topics: [
+        ["Multi-agent patterns", "Supervisor, handoff, orchestrator-worker, parallel fan-out"],
+        ["Orchestration", "Typed messages, shared vs private state, durability"],
+        ["Failure handling", "Timeouts, loops, partial failure, compensation"],
+        ["Agent evaluation", "Trajectory evals, cost per task, success rate"],
+        ["Observability", "OpenTelemetry GenAI conventions, traces across .NET & Python"],
+        ["Eval pipelines", "Offline/online evals, regression gates in CI"]
+      ],
+      objectives: ["Know when multi-agent is worth it", "Answer 'why was this wrong?' from traces"],
+      tech: ["LangGraph", "OpenAI Agents SDK", "OpenTelemetry", "Arize Phoenix", "pytest evals"],
+      deliverables: ["projects/04-multi-agent-system", "Failure-scenario test suite", "Tracing dashboards"] },
+    { n: 7, days: "43–49", phases: ["P6"], title: "Production: security, guardrails, performance, cost",
+      milestone: "Guardrails, red-teaming, caching and cost/latency work done; P5 stack running in Compose + CI.",
+      topics: [
+        ["Threat modelling", "OWASP LLM Top 10, STRIDE for AI, lethal trifecta"],
+        ["Guardrails", "Input classification, PII redaction, output validation, tool policies"],
+        ["Hallucinations", "Grounding checks, abstention, citations"],
+        ["Performance", "TTFT, tokens/s, streaming, batching, latency budgets"],
+        ["Cost", "Prompt caching, semantic caching, model routing & cascades"],
+        ["Architecture", "Gateway (YARP), multi-tenancy, rate limits"]
+      ],
+      objectives: ["Ship AI you can defend in a security review", "Cut cost/latency with data"],
+      tech: ["YARP", "Redis", "Presidio", "k6", "Docker Compose", "GitHub Actions"],
+      deliverables: ["Threat model + red-team suite", "P5 gateway + caching", "Before/after p95 & cost report"] },
+    { n: 8, days: "50–56", phases: ["P6", "P7"], title: "Deploy, advanced topics & portfolio",
+      milestone: "P5 on Kubernetes; quantization/LoRA labs done; portfolio and interview readiness.",
+      topics: [
+        ["Deployment", "Multi-stage images, k8s probes/HPA, eval-gated CI/CD, rollbacks"],
+        ["Fine-tuning vs RAG", "Decision framework, data requirements, cost"],
+        ["LoRA / PEFT / QLoRA", "Adapters, ranks, training on free GPUs"],
+        ["Quantization", "GGUF, Q4_K_M vs Q8, quality vs speed vs RAM"],
+        ["Inference optimisation", "KV cache, PagedAttention (vLLM), batching, speculative decoding"],
+        ["Career", "Portfolio polish, system-design interviews"]
+      ],
+      objectives: ["Know when to go beyond prompting + RAG", "Be interview-ready"],
+      tech: ["Kubernetes", "Helm/Kustomize", "Colab/Kaggle GPU", "PEFT", "llama.cpp / Ollama", "vLLM (concepts)"],
+      deliverables: ["P5 complete on k8s", "Fine-tuning decision record", "Portfolio READMEs + demos"] }
+  ],
+
+  // Assignments: mirror section 5 of the roadmap.
+  assignments: [
+    { id: "A01", start: 1, end: 3, phase: "P1", project: null, title: "Environment & how LLMs really work",
+      objectives: "Working toolchain; precise mental model of tokenization, embeddings, attention, the transformer forward pass, KV cache, sampling.",
+      reading: ["Jay Alammar: The Illustrated Transformer", "Karpathy: Intro to Large Language Models (talk)", "Ollama API docs"],
+      tasks: ["Install uv, Python 3.12, Ollama; start infra compose stack", "Tokenizer explorer: tiktoken vs a Llama/Qwen tokenizer", "Sampling lab: temperature/top-p/top-k/seed sweeps with logprobs", "Local vs cloud comparison: latency, tokens/s, quality on 10 prompts"],
+      deliverables: ["experiments/llm-internals code", "FINDINGS.md with measured numbers"],
+      acceptance: "Explain without notes why temperature 0 isn't fully deterministic, why attention cost grows ~O(n²), and how the KV cache changes inference cost.",
+      challenge: "Reproduce top-p filtering from logprobs in ~20 lines of Python." },
+    { id: "A02", start: 4, end: 6, phase: "P2", project: null, title: "Python for .NET engineers",
+      objectives: "Idiomatic typed async Python; Pydantic; packaging; testing.",
+      reading: ["FastAPI tutorial (first half)", "Pydantic v2: Models & Validators", "asyncio: tasks, gather, TaskGroup, cancellation"],
+      tasks: ["packages/llmkit: provider-agnostic async client (OpenAI, Anthropic, Ollama)", "Pydantic settings from env; timeouts; retries with jittered backoff", "Token/cost accounting; streaming as AsyncIterator", "Unit tests with respx + one integration test"],
+      deliverables: ["llmkit package", "pytest suite"],
+      acceptance: "uv run pytest green; ruff + pyright strict clean; fan-out of 20 concurrent requests with a semaphore.",
+      challenge: "Per-provider circuit breaker with fallback, built without a library." },
+    { id: "A03", start: 7, end: 9, phase: "P3", project: "P1", title: "P1 AI Chat API (part 1)",
+      objectives: "Chat API design; SSE streaming; conversation persistence; structured outputs.",
+      reading: ["OpenAI Structured Outputs docs", "Anthropic Tool use docs", "MDN: Server-Sent Events"],
+      tasks: ["FastAPI conversations + messages endpoints (stream & non-stream)", "History in Postgres (SQLAlchemy 2 async + Alembic)", "JSON-schema structured responses validated by Pydantic", "Dockerfile + compose entry"],
+      deliverables: ["projects/01-ai-chat-api service"],
+      acceptance: "Client disconnect mid-stream doesn't corrupt history; invalid structured output is retried, then fails with a typed error.",
+      challenge: "Resumable streams with Last-Event-ID." },
+    { id: "A04", start: 10, end: 12, phase: "P3", project: "P1", title: "P1 (part 2): tools, context, cost, .NET client",
+      objectives: "Tool calling; context-window management; rate limits; cost control; .NET ↔ Python interop.",
+      reading: ["Provider docs: tool calling & parallel tool calls", "Paper: Lost in the Middle (abstract + figures)"],
+      tasks: ["2–3 tools (order lookup, FX rates…)", "History strategies: sliding window, token budget, rolling summary", "Per-user token budget in Redis; 429 backoff", ".NET BFF: typed HttpClient consuming and re-streaming SSE"],
+      deliverables: ["P1 complete", "ADR: history strategy"],
+      acceptance: "200-turn conversation stays within budget; provider 429 handled; .NET Testcontainers test streams a real response.",
+      challenge: "ADR comparing gRPC vs HTTP/SSE for the .NET↔Python boundary." },
+    { id: "A05", start: 13, end: 15, phase: "P4", project: "P2", title: "P2 RAG (part 1): embeddings & ingestion",
+      objectives: "What embeddings capture; distance metrics; HNSW vs IVFFlat; parsing and chunking.",
+      reading: ["pgvector README (indexing)", "Chunking strategies overview", "How to read the MTEB leaderboard"],
+      tasks: ["PDF/DOCX parsing; fixed, recursive and structure-aware chunkers", "Embeddings: local nomic-embed-text + one API model", "pgvector schema with metadata; idempotent re-ingestion by hash", ".NET upload API → RabbitMQ → Python ingestion worker"],
+      deliverables: ["Worker + upload API", "20-document test corpus"],
+      acceptance: "Re-ingest is a no-op; HNSW index used (EXPLAIN ANALYZE); poison messages go to a DLQ.",
+      challenge: "Benchmark recall vs latency across HNSW ef_search values." },
+    { id: "A06", start: 16, end: 18, phase: "P4", project: "P2", title: "P2 (part 2): retrieval quality",
+      objectives: "Semantic vs lexical vs hybrid; RRF; metadata filtering; reranking; citations.",
+      reading: ["Anthropic: Contextual Retrieval", "Qdrant hybrid search docs", "Cross-encoder reranker docs"],
+      tasks: ["Hybrid search: pgvector + Postgres FTS fused with RRF", "Metadata & ACL filters", "Cross-encoder reranking", "Answers with inline citations; same retrieval on Qdrant"],
+      deliverables: ["/ask endpoint", "pgvector vs Qdrant comparison note"],
+      acceptance: "Every citation resolves to a real chunk; users never see chunks outside their ACL.",
+      challenge: "HyDE or multi-query rewriting, and measure whether it helps." },
+    { id: "A07", start: 19, end: 21, phase: "P4", project: "P2", title: "P2 (part 3): RAG evaluation & hallucination control",
+      objectives: "Measure retrieval and generation separately; golden dataset; detect unsupported answers.",
+      reading: ["Ragas metrics docs", "Paper: Judging LLM-as-a-Judge (sections 1–3)"],
+      tasks: ["50-question golden set incl. unanswerable", "recall@k, MRR, faithfulness, answer relevance", "'I don't know' policy", "Tune chunking/top-k by data; markdown eval report"],
+      deliverables: ["P2 complete", "Before/after eval report"],
+      acceptance: "Measurable improvement on ≥ 2 metrics; unanswerable questions refused ≥ 90%.",
+      challenge: "Calibrate the judge vs your own labels (Cohen's κ on 30 items)." },
+    { id: "A08", start: 22, end: 24, phase: "P5", project: "P3", title: "Agents from scratch",
+      objectives: "Agent = LLM + tools + loop + state + stop condition; ReAct; tool schemas; budgets; error recovery.",
+      reading: ["Anthropic: Building effective agents", "ReAct paper (sections 1–3)", "OpenAI: A practical guide to building agents"],
+      tasks: ["~200-line agent loop, no framework", "Tool registry: typed functions → JSON schema", "Tools: read-only SQL, REST API, P2 RAG search", "Step/time/token budgets; tool errors fed back", "Critique my earlier .NET agent platform (AgentSystem): LLM agent or service orchestrator? (1 page)"],
+      deliverables: ["projects/03-custom-ai-agent core", "AgentSystem critique"],
+      acceptance: "8/10 scripted multi-step tasks pass; budgets never exceeded; infinite loop detected.",
+      challenge: "Parallel tool calls with partial failure." },
+    { id: "A09", start: 25, end: 27, phase: "P5", project: "P3", title: "Memory, planning, state",
+      objectives: "Short- vs long-term memory; plan-and-execute; reflection; checkpointing.",
+      reading: ["Generative Agents paper (memory section)", "LangGraph persistence concepts", "MemGPT / Letta overview"],
+      tasks: ["Conversation memory with summarisation", "Long-term memory (pgvector + facts) with write policies", "Plan-and-execute vs ReAct modes", "Checkpoint state to Postgres; resume after crash"],
+      deliverables: ["Memory + planning modules with tests"],
+      acceptance: "Kill mid-task → resume completes it; cross-session recall test passes.",
+      challenge: "Importance scoring / decay; show why 'remember everything' fails." },
+    { id: "A10", start: 28, end: 30, phase: "P5", project: "P3", title: "Frameworks: LangGraph, Semantic Kernel, build-vs-buy",
+      objectives: "Graph-based orchestration; when frameworks pay for themselves.",
+      reading: ["LangGraph docs: graphs, state, interrupts, checkpointers", "Microsoft Agent Framework / Semantic Kernel agents"],
+      tasks: ["Re-implement the agent in LangGraph with checkpointer", "Human-approval interrupt on write tools", "Small equivalent agent in .NET", "Run both against the same task suite"],
+      deliverables: ["P3 complete", "ADR: scratch vs LangGraph vs .NET"],
+      acceptance: "Both implementations pass the same task suite; ADR backed by code-size, debuggability, testability data.",
+      challenge: "Time-travel debugging: replay from a checkpoint with modified state." },
+    { id: "A11", start: 31, end: 33, phase: "P5", project: "P3", title: "MCP & agent security",
+      objectives: "MCP architecture; least-privilege tools; indirect prompt injection.",
+      reading: ["MCP specification (architecture + tools)", "OWASP Top 10 for LLM Applications", "Simon Willison: the lethal trifecta"],
+      tasks: ["Python MCP server (FastMCP) for the knowledge base", "C# MCP server wrapping a .NET orders API", "Connect both to your agent and to Claude Desktop/Code", "Permission layer: scopes, identity propagation, confirmations", "Seed injection test documents"],
+      deliverables: ["2 MCP servers", "Permission layer + audit log"],
+      acceptance: "A poisoned document can't trigger a write without approval; every tool call is audit-logged with user identity.",
+      challenge: "Streamable HTTP transport with OAuth-protected MCP server." },
+    { id: "A12", start: 34, end: 36, phase: "P5", project: "P4", title: "Multi-agent systems (P4 part 1)",
+      objectives: "Supervisor, handoff, orchestrator-worker, fan-out; when multi-agent is worse than one agent.",
+      reading: ["Anthropic: How we built our multi-agent research system", "LangGraph multi-agent docs", "OpenAI Agents SDK: handoffs & guardrails"],
+      tasks: ["Claim triage, research (RAG), policy-check, drafting agents", "Supervisor orchestration", "Typed inter-agent messages (Pydantic)", "Shared vs private state"],
+      deliverables: ["projects/04-multi-agent-system v1"],
+      acceptance: "End-to-end on 10 sample claims; each agent independently testable.",
+      challenge: "Same flow with OpenAI Agents SDK handoffs; compare." },
+    { id: "A13", start: 37, end: 39, phase: "P5", project: "P4", title: "P4 (part 2): HITL, durability, agent evaluation",
+      objectives: "Human-in-the-loop design; durable long-running workflows; trajectory evaluation.",
+      reading: ["LangGraph human-in-the-loop docs", "Temporal: durable execution (compare with sagas)"],
+      tasks: [".NET approval API: approve / edit / reject resumes the graph", "Timeouts & escalation", "Failure injection: tool timeout, bad JSON, loop, provider outage", "Trajectory evals: right tools, right order, cost per task"],
+      deliverables: ["P4 complete", "Failure-scenario test suite"],
+      acceptance: "Every injected failure ends in a defined state (retry, escalate or fail-safe), never silent corruption.",
+      challenge: "Cost-aware routing: cheap triage model, strong drafting model." },
+    { id: "A14", start: 40, end: 42, phase: "P6", project: "P5", title: "Observability & evaluation pipelines",
+      objectives: "Trace LLM calls, tools and retrieval; online vs offline evals; regression gates.",
+      reading: ["OpenTelemetry GenAI semantic conventions", "Arize Phoenix or Langfuse docs", "Hamel Husain: Your AI product needs evals"],
+      tasks: ["OTel across .NET + Python: one trace gateway → LLM", "Phoenix in Compose", "Dashboards: latency, tokens, cost, errors", "Eval suite in CI failing on regression"],
+      deliverables: ["Tracing + eval pipeline"],
+      acceptance: "Explain 'why was this answer wrong?' for a request ID from traces alone.",
+      challenge: "Sample production traces into the golden dataset (data flywheel)." },
+    { id: "A15", start: 43, end: 45, phase: "P6", project: "P5", title: "Security, guardrails, hallucination mitigation",
+      objectives: "Threat-model an AI system; input/output guardrails; PII; jailbreaks; grounding checks.",
+      reading: ["OWASP LLM Top 10 (full)", "NIST AI RMF overview", "Spotlighting prompt-injection defense paper"],
+      tasks: ["Threat model (STRIDE + LLM-specific) for P5", "Guardrails: input classification, PII redaction (Presidio)", "Output schema/grounding check; tool-call policy engine", "40-attack red-team suite in CI"],
+      deliverables: ["Threat model", "Guardrails + red-team suite"],
+      acceptance: "Attack success rate documented before/after; no secret or cross-tenant leak in any test.",
+      challenge: "Dual-LLM / quarantined-LLM pattern for untrusted content." },
+    { id: "A16", start: 46, end: 48, phase: "P6", project: "P5", title: "Performance, cost, caching (P5 part 1)",
+      objectives: "TTFT, tokens/s; prompt caching; semantic caching; model cascades; batching.",
+      reading: ["Provider prompt-caching docs", "FrugalGPT paper (abstract + method)"],
+      tasks: [".NET YARP gateway: auth, per-tenant rate limits, routing", "Redis semantic cache with invalidation", "Prompt-cache-friendly prompt layout; model router", "k6 load test"],
+      deliverables: ["P5 gateway + caching", "Before/after p95 & cost report"],
+      acceptance: "p95 latency and cost per request reported before/after; cache never crosses tenants.",
+      challenge: "Speculative streaming of a cached answer while verifying freshness." },
+    { id: "A17", start: 49, end: 51, phase: "P6", project: "P5", title: "P5 (part 2): deployment & CI/CD",
+      objectives: "Images, config, secrets, rollouts, eval-gated releases.",
+      reading: ["Kubernetes probes & HPA docs", "GitHub Actions environments & secrets"],
+      tasks: ["Multi-stage images", "Helm or Kustomize on Docker Desktop k8s", "Actions: lint → unit → eval gate → build → deploy", "Prompt/model version as deployable config with rollback"],
+      deliverables: ["P5 complete on local k8s"],
+      acceptance: "A prompt change that lowers eval scores is blocked by CI; rolling update without dropping streams.",
+      challenge: "Canary release comparing two prompt versions." },
+    { id: "A18", start: 52, end: 54, phase: "P7", project: null, title: "Advanced: fine-tuning, quantization, inference",
+      objectives: "Fine-tune vs RAG vs prompt; LoRA/QLoRA/PEFT; quantization; serving engines; inference optimisation.",
+      reading: ["LoRA paper (sections 1, 4)", "Hugging Face PEFT docs", "vLLM PagedAttention blog", "llama.cpp quantization README"],
+      tasks: ["QLoRA fine-tune of a ~1B model on Colab/Kaggle GPU", "Evaluate vs prompted baseline", "Quantization lab on CPU: Q4_K_M / Q5 / Q8", "Serve the adapter via Ollama"],
+      deliverables: ["Fine-tuning decision record with numbers"],
+      acceptance: "A written, numbers-backed answer to 'when would you fine-tune in a real job?'.",
+      challenge: "Distil a large-model task into a small model with synthetic data." },
+    { id: "A19", start: 55, end: 56, phase: "P7", project: null, title: "Portfolio & interview readiness",
+      objectives: "Turn the work into a portfolio and prove it in interviews.",
+      reading: ["Your own ADRs and eval reports"],
+      tasks: ["Polish READMEs, diagrams, ADR index", "Demo GIFs/videos for P2–P5", "Two mock system-design interviews", "Final assessment vs baseline"],
+      deliverables: ["Public-ready GitHub portfolio", "Final assessment"],
+      acceptance: "You can present each project's architecture and trade-offs in 5 minutes.",
+      challenge: "Write a blog post on one hard lesson from the program." }
+  ],
+
+  stackLayers: [
+    { name: "Clients", note: "who asks", color: "var(--p2)", items: [
+      ["🖥️", "Web / CLI / Claude Desktop", "Users and tools that call your APIs. Claude Desktop/Code also acts as an MCP host that can use your MCP servers.", "Talks to the .NET gateway over HTTPS; MCP hosts talk to MCP servers."] ] },
+    { name: ".NET edge & business", note: "you already know this", color: "var(--p1)", items: [
+      ["🛡️", "ASP.NET Core + YARP gateway", "Auth (JWT), per-tenant rate limiting, routing, request IDs. The enterprise front door.", "Forwards to Python AI services; propagates identity + trace context (W3C traceparent)."],
+      ["🧱", "Business APIs (.NET)", "Orders, claims, approvals: the systems agents must act on.", "Exposed to agents as tools via the C# MCP server."],
+      ["🔗", "Microsoft.Extensions.AI / Semantic Kernel", ".NET abstractions for chat clients, embeddings and agents.", "Used in A10 to build a .NET agent and compare with LangGraph."],
+      ["🔌", "MCP C# SDK", "Build MCP servers in .NET that expose business capabilities as tools/resources.", "Agents (Python) and Claude connect to it over stdio or Streamable HTTP."] ] },
+    { name: "Python AI services", note: "where AI logic lives", color: "var(--p3)", items: [
+      ["⚡", "FastAPI + Pydantic", "Async HTTP APIs with typed request/response models (≈ minimal APIs + records + FluentValidation).", "Called by the .NET gateway; streams via SSE."],
+      ["🧰", "llmkit (ours)", "Thin provider-agnostic client: retries, timeouts, streaming, cost accounting.", "Every service uses it to reach OpenAI, Anthropic or Ollama."],
+      ["🕸️", "LangGraph", "Stateful agent graphs with checkpointers and human-in-the-loop interrupts.", "Runs P3/P4 agents; state persisted in Postgres."],
+      ["🤝", "OpenAI Agents SDK", "Lightweight agents with handoffs and guardrails.", "Comparison implementation in A12."],
+      ["🔌", "MCP Python SDK (FastMCP)", "Expose the RAG knowledge base as MCP tools/resources.", "Consumed by your agents and by Claude."] ] },
+    { name: "Models", note: "the reasoning engine", color: "var(--p5)", items: [
+      ["🟢", "OpenAI API", "GPT models: chat, structured outputs, tool calling, embeddings.", "Reached through llmkit; keys from .env."],
+      ["🟠", "Anthropic API", "Claude models: chat, tool use, prompt caching.", "Reached through llmkit; compare behaviour with OpenAI."],
+      ["🦙", "Ollama (native)", "Local open-weight models (qwen3:4b, llama3.2:3b, gemma3:1b) and nomic-embed-text embeddings. CPU-only on this machine.", "localhost:11434; containers use host.docker.internal:11434."] ] },
+    { name: "Data & messaging", note: "memory and knowledge", color: "var(--p4)", items: [
+      ["🐘", "PostgreSQL + pgvector", "Relational data, chat history, vectors (HNSW) and full-text search in one DB.", "Hybrid retrieval in a single SQL query; agent checkpoints."],
+      ["🎯", "Qdrant", "Purpose-built vector DB with rich filtering and quantization.", "Comparison target in A06."],
+      ["⚡", "Redis", "Semantic cache, token budgets, rate limits, short-term memory.", "Shared by gateway and AI services."],
+      ["🐇", "RabbitMQ", "Async ingestion and .NET ↔ Python events (DocumentUploaded…).", ".NET publishes, Python workers consume; DLQ for poison messages."] ] },
+    { name: "Ops, quality & security", note: "what makes it production", color: "var(--p6)", items: [
+      ["🔭", "OpenTelemetry + Phoenix", "Traces of LLM calls, tools and retrieval (GenAI semantic conventions).", "One trace from .NET gateway to model call."],
+      ["🧪", "Evals (pytest, Ragas)", "Golden datasets, LLM-as-judge, retrieval metrics, regression gates.", "Run in CI; block bad prompt/model changes."],
+      ["🛡️", "Guardrails (Presidio, policies)", "PII redaction, input classification, output validation, tool permissions.", "Wrap every model and tool call."],
+      ["🐳", "Docker Compose → Kubernetes", "Local stack in Compose; deployment on Docker Desktop k8s.", "infra/docker-compose.yml today; Helm/Kustomize in Week 8."],
+      ["⚙️", "GitHub Actions", "lint → test → eval gate → build → deploy.", "Week 7–8."] ] }
+  ],
+  interop: [
+    ["HTTP/JSON + OpenAPI", "Default for request/response. FastAPI generates OpenAPI; .NET gets a typed client (NSwag/Kiota)."],
+    ["Server-Sent Events", "Token streaming from Python to .NET and on to the browser. Simple, proxy-friendly, cancellable."],
+    ["RabbitMQ events", "Fire-and-forget work such as document ingestion. Same outbox/DLQ patterns you already use."],
+    ["MCP", "Standard way for agents to discover and call tools hosted in .NET or Python."],
+    ["Shared Postgres/Redis", "Allowed for read models and caches; each service owns its tables."],
+    ["OpenTelemetry", "W3C trace context propagated across both runtimes: one trace per request."]
+  ],
+
+  projects: [
+    { id: "P1", color: "var(--p3)", title: "AI Chat API", weeks: "Week 2", assignments: ["A03", "A04"],
+      problem: "An internal support assistant API: multi-turn chat with history, streaming, typed outputs and tools, consumable by existing .NET apps.",
+      lanes: [["Client", ["Browser / curl"]], [".NET", ["ASP.NET Core BFF", "Typed SSE client"]], ["Python", ["FastAPI chat service", "llmkit", "Tools"]], ["Models & data", ["OpenAI / Anthropic / Ollama", "Postgres (history)", "Redis (budgets)"]]],
+      links: ["HTTPS", "HTTP + SSE", "SDK / SQL"],
+      stack: ["FastAPI", "Pydantic", "SQLAlchemy", "Postgres", "Redis", "ASP.NET Core", "Testcontainers"],
+      result: "Streaming chat API with history strategies, structured outputs, tool calling, cost tracking and a .NET client." },
+    { id: "P2", color: "var(--p4)", title: "Enterprise RAG Assistant", weeks: "Week 3", assignments: ["A05", "A06", "A07"],
+      problem: "Employees ask questions over policy and technical PDFs and get grounded answers with citations, respecting document permissions.",
+      lanes: [["Ingest", [".NET upload API", "RabbitMQ"]], ["Process", ["Python worker", "Parser + chunker", "Embedder"]], ["Store", ["pgvector + FTS", "Qdrant (compare)"]], ["Answer", ["Hybrid retrieve", "Rerank", "LLM + citations"]]],
+      links: ["event", "vectors", "query"],
+      stack: ["pymupdf/docling", "nomic-embed-text", "pgvector", "Qdrant", "bge-reranker", "Ragas"],
+      result: "RAG with hybrid search, ACL filtering, reranking and citations, plus an eval report showing measured improvement." },
+    { id: "P3", color: "var(--p5)", title: "Custom AI Agent", weeks: "Weeks 4–5", assignments: ["A08", "A09", "A10", "A11"],
+      problem: "An ops assistant that queries an orders DB, calls REST APIs, remembers context and runs multi-step tasks safely.",
+      lanes: [["User", ["Chat / Claude"]], ["Agent", ["Loop (scratch)", "LangGraph version", "Memory + planner"]], ["Tools", ["Read-only SQL", "REST APIs", "RAG search (P2)"]], ["MCP servers", ["Python KB server", "C# orders server"]]],
+      links: ["request", "tool calls", "MCP"],
+      stack: ["Python", "LangGraph", "MCP SDKs", "Postgres", ".NET", "Microsoft.Extensions.AI"],
+      result: "Agent built twice (scratch + LangGraph) with memory, checkpoints, permission layer and audit log." },
+    { id: "P4", color: "var(--p6)", title: "Multi-Agent System", weeks: "Weeks 5–6", assignments: ["A12", "A13"],
+      problem: "Customer-claim processing: triage → research → policy check → draft response → human approval.",
+      lanes: [["Intake", ["Claim API (.NET)"]], ["Supervisor", ["Router / orchestrator"]], ["Specialists", ["Triage", "Research (RAG)", "Policy check", "Drafter"]], ["Human", [".NET approval API", "Approve / edit / reject"]]],
+      links: ["start", "delegate", "interrupt"],
+      stack: ["LangGraph", "OpenAI Agents SDK", "Pydantic", "Postgres checkpointer", "ASP.NET Core"],
+      result: "Durable multi-agent workflow with human-in-the-loop, failure-scenario tests and trajectory evals." },
+    { id: "P5", color: "var(--p7)", title: "Production AI Platform", weeks: "Weeks 6–8", assignments: ["A14", "A15", "A16", "A17"],
+      problem: "Combine P1–P4 behind one secure, observable, cost-controlled platform that deploys through CI/CD.",
+      lanes: [["Edge", ["YARP gateway", "Auth + rate limit"]], ["Guard", ["Input/output guardrails", "Semantic cache"]], ["Services", ["Chat", "RAG", "Agents"]], ["Ops", ["OTel → Phoenix", "Eval gate in CI", "Kubernetes"]]],
+      links: ["route", "call", "trace"],
+      stack: ["YARP", "Redis", "Presidio", "OpenTelemetry", "Phoenix", "GitHub Actions", "Kubernetes"],
+      result: "Deployable platform on local k8s with tracing, eval-gated releases, guardrails and before/after performance numbers." }
+  ],
+
+  knowledge: [
+    { group: "LLM fundamentals", color: "var(--p1)", icon: "🧬", items: [
+      ["Tokens & tokenization", "Text is split into sub-word tokens (BPE). Cost, limits and quirks are all measured in tokens.", "Like an encoding/serializer: the model never sees characters.", "A01"],
+      ["Transformers & attention", "Each token attends to previous tokens; stacked blocks produce next-token logits.", "Attention ≈ a learned, weighted join over the whole context.", "A01"],
+      ["Inference & sampling", "Prefill then decode; KV cache; temperature/top-p shape the distribution.", "Prefill/decode ≈ cold start vs streaming; KV cache ≈ memoization.", "A01"],
+      ["Model selection", "Quality vs latency vs cost vs privacy; open-weight vs commercial.", "Like choosing a database engine: benchmarks plus your own workload tests.", "A01"] ] },
+    { group: "Prompting & LLM apps", color: "var(--p3)", icon: "💬", items: [
+      ["Prompt engineering", "Instructions, examples, structure, versioning: prompts are code.", "Prompts ≈ config + code; version and test them.", "A03"],
+      ["Structured outputs", "Constrain output to a JSON schema and validate.", "DTO contracts + FluentValidation at the boundary.", "A03"],
+      ["Tool / function calling", "Model proposes a call; your code executes it and returns results.", "Like a command bus: the model emits commands, you handle them.", "A04"],
+      ["Context management", "Choose what goes into a finite window: history, summaries, retrieved facts.", "Cache eviction policies, but for meaning.", "A04"] ] },
+    { group: "Embeddings & RAG", color: "var(--p4)", icon: "📚", items: [
+      ["Embeddings", "Vectors where distance ≈ semantic similarity.", "A learned index key; cosine distance ≈ relevance score.", "A05"],
+      ["Vector search", "Approximate nearest neighbour indexes (HNSW) trade recall for speed.", "Like a B-tree, but for similarity, and approximate.", "A05"],
+      ["Hybrid retrieval & reranking", "Combine lexical + semantic, fuse with RRF, rerank with a cross-encoder.", "Elasticsearch scoring meets ML.", "A06"],
+      ["RAG evaluation", "Measure retrieval and generation separately; golden sets; judges.", "Integration tests with metrics instead of asserts.", "A07"] ] },
+    { group: "Agents", color: "var(--p5)", icon: "🤖", items: [
+      ["Agent loop", "LLM decides → tool executes → observe → repeat until done or budget hit.", "A workflow engine where the LLM picks the next step.", "A08"],
+      ["Memory", "Short-term (context), long-term (stores), episodic vs semantic.", "Session state vs persistent read models.", "A09"],
+      ["Planning & state", "Plan-and-execute, reflection, checkpointing, resumability.", "Sagas + durable execution.", "A09"],
+      ["Frameworks", "LangGraph, Semantic Kernel, Agents SDK: when they help.", "Like choosing MediatR/MassTransit vs hand-rolled.", "A10"] ] },
+    { group: "Multi-agent & MCP", color: "var(--p6)", icon: "🕸️", items: [
+      ["Multi-agent patterns", "Supervisor, handoff, orchestrator-worker, fan-out.", "Microservice decomposition, with the same over-splitting risks.", "A12"],
+      ["Human-in-the-loop", "Interrupt, approve/edit/reject, resume.", "Approval workflows / manual saga steps.", "A13"],
+      ["MCP", "Standard protocol for tools/resources/prompts between hosts and servers.", "Like OpenAPI + a transport, built for agents.", "A11"],
+      ["Agent security", "Least privilege, identity propagation, injection defense.", "Zero-trust for a component that can be socially engineered.", "A11"] ] },
+    { group: "Production & advanced", color: "var(--p7)", icon: "🚀", items: [
+      ["Observability & evals", "Traces, metrics, eval suites, regression gates.", "APM + test pyramid for probabilistic systems.", "A14"],
+      ["Guardrails & AI security", "OWASP LLM Top 10, PII, output validation.", "WAF + input validation + authorization, for language.", "A15"],
+      ["Cost & latency", "Caching, routing, cascades, streaming.", "Performance engineering with a per-token bill.", "A16"],
+      ["Fine-tuning & quantization", "LoRA/PEFT adapters; GGUF quantization trade-offs.", "Fine-tune ≈ changing the engine; RAG ≈ changing the data.", "A18"] ] }
+  ],
+
+  ideaBoards: [
+    { key: "product", title: "🚀 AI product ideas", seeds: ["Codebase Q&A for legacy .NET monoliths (RAG over code + ADRs)", "Incident copilot that reads traces/logs and proposes root causes"] },
+    { key: "agent", title: "🤖 Custom agent ideas", seeds: ["PR review agent enforcing Clean Architecture rules", "Migration agent: EF6 → EF Core with test verification loop"] },
+    { key: "enterprise", title: "🏢 Enterprise use cases", seeds: ["Contract/policy compliance checker with citations", "Customer-support triage with human approval for refunds"] },
+    { key: "future", title: "🔭 After the 8 weeks", seeds: ["Reinforcement fine-tuning & DPO", "Agent evaluation at scale (simulated users)", "On-device / edge models", "Voice agents (realtime APIs)"] }
+  ]
+};
+
+/* =====================================================================
+   STATE (localStorage)
+   ===================================================================== */
+const KEY = "ai-eng-guide:v1";
+const blank = () => ({ checks: {}, notes: "", questions: [], ideas: {}, ratings: {}, theme: null });
+let S;
+try { S = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || "{}")); } catch { S = blank(); }
+let storageOk = true;
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(S)); }
+  catch {
+    if (storageOk) {
+      storageOk = false;
+      const bar = document.createElement("div");
+      bar.textContent = "⚠️ This browser blocks local storage for this page. Progress works but won't persist; use Export to keep it.";
+      bar.style.cssText = "position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:50;background:var(--warn);color:#000;padding:10px 16px;border-radius:10px;font-weight:600;max-width:90vw";
+      bar.title = "Click to dismiss";
+      bar.onclick = () => bar.remove();
+      document.body.appendChild(bar);
+      setTimeout(() => bar.remove(), 8000);
+    }
+  }
+}
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const pct = (a, b) => b ? Math.round(a * 100 / b) : 0;
+
+/* =====================================================================
+   CALENDAR & PROGRESS
+   ===================================================================== */
+const DAY = 86400000;
+const startDate = new Date(PLAN.start + "T00:00:00");
+const addDays = n => new Date(startDate.getTime() + n * DAY);
+const fmt = d => d.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
+function programDay() {
+  const t = new Date(); t.setHours(0, 0, 0, 0);
+  return Math.floor((t - startDate) / DAY) + 1;
+}
+const today = programDay();
+
+function itemsOf(a) {
+  const list = [];
+  a.reading.forEach((t, i) => list.push({ k: `${a.id}:r${i}`, t, kind: "r" }));
+  a.tasks.forEach((t, i) => list.push({ k: `${a.id}:t${i}`, t, kind: "t" }));
+  a.deliverables.forEach((t, i) => list.push({ k: `${a.id}:d${i}`, t, kind: "d" }));
+  list.push({ k: `${a.id}:accept`, t: "Mentor review passed: acceptance criteria met", kind: "a" });
+  return list;
+}
+function aProgress(a) {
+  const it = itemsOf(a);
+  const done = it.filter(i => S.checks[i.k]).length;
+  return { done, total: it.length, p: pct(done, it.length) };
+}
+function aStatus(a) {
+  if (S.checks[`${a.id}:accept`]) return "done";
+  if (today > a.end) return "overdue";
+  if (today >= a.start || aProgress(a).done > 0) return "ongoing";
+  return "upcoming";
+}
+const statusLabel = { done: "✓ Completed", ongoing: "● In progress", overdue: "! Overdue", upcoming: "Upcoming" };
+const weekOf = a => Math.ceil(a.end / 7);
+const byId = id => PLAN.assignments.find(a => a.id === id);
+function currentAssignment() {
+  return PLAN.assignments.find(a => today >= a.start && today <= a.end) || null;
+}
+function overall() {
+  let d = 0, t = 0;
+  PLAN.assignments.forEach(a => { const p = aProgress(a); d += p.done; t += p.total; });
+  return { d, t, p: pct(d, t) };
+}
+
+/* =====================================================================
+   RENDERERS
+   ===================================================================== */
+function renderOverview() {
+  $("#heroDates").textContent = `${fmt(startDate)} → ${fmt(addDays(PLAN.days - 1))}`.toUpperCase();
+  const counts = {};
+  PLAN.assignments.forEach(a => counts[a.phase] = (counts[a.phase] || 0) + (a.end - a.start + 1));
+  $("#phaseStrip").innerHTML = Object.entries(PLAN.phases).map(([k, p]) => `<div style="--w:${counts[k] || 1};background:${p.color}" title="${esc(p.name)}"></div>`).join("");
+  $("#phaseLegend").innerHTML = Object.values(PLAN.phases).map(p => `<span style="--c:${p.color}">${p.icon} ${esc(p.name)}</span>`).join("");
+  $("#outcomes").innerHTML = PLAN.outcomes.map(o => `<li>${esc(o)}</li>`).join("");
+  $("#roles").innerHTML = PLAN.roles.map(r => `<span class="tag">${esc(r)}</span>`).join("");
+  $("#splitBars").innerHTML = PLAN.split.map(([n, v, c]) => `
+    <div style="display:flex;justify-content:space-between;font-size:14px"><span>${n}</span><b>${v}%</b></div>
+    <div class="bar" style="--c:${c};margin:4px 0 10px"><i style="width:${v}%"></i></div>`).join("");
+  $("#overviewStats").innerHTML = [
+    ["56", "days · 8 weeks"], ["19", "assignments (every 3 days)"], ["5", "portfolio projects"], ["7", "learning phases"]
+  ].map(([v, l]) => `<div class="card stat"><div class="v">${v}</div><div class="l">${l}</div></div>`).join("");
+}
+
+function renderWeeks() {
+  const wasOpen = new Set($$("details.week[open]").map(d => d.dataset.week));
+  const firstRender = !$("details.week");
+  $("#weeks").innerHTML = PLAN.weeks.map(w => {
+    const c = PLAN.phases[w.phases[0]].color;
+    const as = PLAN.assignments.filter(a => weekOf(a) === w.n);
+    const done = as.length && as.every(a => aStatus(a) === "done");
+    return `<details class="week" data-week="${w.n}" ${wasOpen.has(String(w.n)) ? "open" : ""}>
+      <summary><div class="wk-badge" style="--c:${c}">W${w.n}</div>
+        <div><div style="font-weight:700;font-size:16px">${esc(w.title)} ${done ? "✅" : ""}</div>
+        <div class="small muted">Days ${w.days} · ${w.phases.map(p => `<span class="tag" style="--c:${PLAN.phases[p].color}">${PLAN.phases[p].icon} ${esc(PLAN.phases[p].name)}</span>`).join("")}</div></div>
+        <span class="chev">▶</span></summary>
+      <div class="week-body">
+        <div style="grid-column:1/-1" class="card" ><b>🏁 Milestone:</b> ${esc(w.milestone)}</div>
+        <div><h4>Topics & subtopics</h4>${w.topics.map(([t, s]) => `<div class="topic"><b>${esc(t)}</b><span>${esc(s)}</span></div>`).join("")}</div>
+        <div><h4>Learning objectives</h4><ul class="clean">${w.objectives.map(o => `<li>${esc(o)}</li>`).join("")}</ul>
+          <h4 style="margin-top:14px">Assignments</h4>${as.map(a => `<div><a href="#tl-${a.id}">${a.id}</a> ${esc(a.title)}</div>`).join("")}</div>
+        <div><h4>Technologies</h4>${w.tech.map(t => `<span class="tag" style="--c:${c}">${esc(t)}</span>`).join("")}
+          <h4 style="margin-top:14px">Deliverables</h4><ul class="clean">${w.deliverables.map(d => `<li>${esc(d)}</li>`).join("")}</ul></div>
+      </div></details>`;
+  }).join("");
+  const cur = PLAN.weeks.find(w => w.n === Math.min(8, Math.max(1, Math.ceil(today / 7))));
+  if (firstRender && cur) $(`details.week[data-week="${cur.n}"]`).open = true;
+}
+
+let tlFilter = "all";
+function renderTimeline() {
+  $("#tl").innerHTML = PLAN.assignments.map(a => {
+    const ph = PLAN.phases[a.phase], st = aStatus(a), pr = aProgress(a);
+    const items = itemsOf(a);
+    const grp = kind => items.filter(i => i.kind === kind).map(i => `
+      <label class="check ${S.checks[i.k] ? "checked" : ""}"><input type="checkbox" data-k="${i.k}" ${S.checks[i.k] ? "checked" : ""}><span>${esc(i.t)}</span></label>`).join("");
+    const hidden = tlFilter !== "all" && !(tlFilter === st || (tlFilter === "ongoing" && st === "overdue"));
+    const open = S.open?.[a.id] ?? (st === "ongoing" || st === "overdue");
+    return `<div class="tl-item ${st}" id="tl-${a.id}" style="--c:${ph.color};${hidden ? "display:none" : ""}">
+      <div class="tl-dot"></div>
+      <details class="x" data-aid="${a.id}" ${open ? "open" : ""}>
+        <summary><div class="tl-head">
+          <span class="aid">${a.id}</span><span class="title">${esc(a.title)}</span>
+          <span class="status ${st}">${statusLabel[st]}</span>
+          <span class="small muted">Days ${a.start}–${a.end} · ${fmt(addDays(a.start - 1))} → due ${fmt(addDays(a.end - 1))}</span>
+          <span class="mini"><div class="bar" style="--c:${ph.color}"><i style="width:${pr.p}%"></i></div></span>
+          <span class="small muted">${pr.done}/${pr.total}</span>
+          <span class="chev">▶</span></div></summary>
+        <div class="tl-body">
+          <div style="grid-column:1/-1"><h4>🎯 Objectives</h4>${esc(a.objectives)}
+            ${a.project ? ` <span class="tag" style="--c:${ph.color}">Project ${a.project}</span>` : ""}</div>
+          <div><h4>📖 Study / reading</h4>${grp("r")}</div>
+          <div><h4>🛠️ Hands-on tasks</h4>${grp("t")}</div>
+          <div><h4>📦 Expected deliverables</h4>${grp("d")}</div>
+          <div class="accept"><h4>✅ Acceptance criteria</h4><p style="margin:0 0 6px">${esc(a.acceptance)}</p>${grp("a")}</div>
+          <div class="challenge">🔥 <b>Advanced challenge:</b> ${esc(a.challenge)}</div>
+        </div>
+      </details></div>`;
+  }).join("");
+}
+
+function renderStack() {
+  $("#layers").innerHTML = PLAN.stackLayers.map((L, li) => `
+    ${li ? `<div class="flow-down">▼</div>` : ""}
+    <div class="layer" style="--c:${L.color}">
+      <div class="lname">${esc(L.name)}<small>${esc(L.note)}</small></div>
+      <div class="chips">${L.items.map((it, ii) => `<button class="chip" style="--c:${L.color}" data-l="${li}" data-i="${ii}">${it[0]} ${esc(it[1])}</button>`).join("")}</div>
+    </div>`).join("");
+  $("#interop").innerHTML = PLAN.interop.map(([t, d]) => `<div><b>${esc(t)}</b><div class="small muted">${esc(d)}</div></div>`).join("");
+}
+function showStack(li, ii) {
+  const L = PLAN.stackLayers[li], it = L.items[ii];
+  $$(".chip").forEach(c => c.classList.toggle("sel", +c.dataset.l === li && +c.dataset.i === ii));
+  $("#stackDetail").innerHTML = `
+    <div class="tag" style="--c:${L.color}">${esc(L.name)}</div>
+    <h3 style="margin:8px 0">${it[0]} ${esc(it[1])}</h3>
+    <p style="margin:0 0 10px">${esc(it[2])}</p>
+    <div class="small muted"><b>Connects:</b> ${esc(it[3])}</div>`;
+}
+
+function renderProjects() {
+  $("#projectList").innerHTML = PLAN.projects.map(p => {
+    const as = p.assignments.map(byId);
+    const doneCount = as.filter(a => aStatus(a) === "done").length;
+    let arch = "";
+    p.lanes.forEach(([ln, nodes], i) => {
+      if (i) arch += `<div class="link" style="--c:${p.color}"><b>➜</b>${esc(p.links[i - 1] || "")}</div>`;
+      arch += `<div class="lane"><div class="ln">${esc(ln)}</div>${nodes.map(n => `<div class="node" style="--c:${p.color}">${esc(n)}</div>`).join("")}</div>`;
+    });
+    return `<details class="x" style="border-top:4px solid ${p.color}" ${p.id === "P1" ? "open" : ""}>
+      <summary><div class="wk-badge" style="--c:${p.color}">${p.id}</div>
+        <div><div style="font-weight:700;font-size:17px">${esc(p.title)}</div>
+          <div class="small muted">${esc(p.weeks)} · milestones ${doneCount}/${as.length}</div></div>
+        <span style="width:140px;margin-left:auto"><div class="bar" style="--c:${p.color}"><i style="width:${pct(doneCount, as.length)}%"></i></div></span>
+        <span class="chev" style="margin-left:12px">▶</span></summary>
+      <div style="padding:0 18px 18px">
+        <p><b>Business problem:</b> ${esc(p.problem)}</p>
+        <h4 class="small muted" style="text-transform:uppercase;letter-spacing:.06em">Architecture</h4>
+        <div class="arch">${arch}</div>
+        <div class="grid g2" style="margin-top:10px">
+          <div><h4 class="small muted" style="text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px">Technology</h4>${p.stack.map(s => `<span class="tag" style="--c:${p.color}">${esc(s)}</span>`).join("")}</div>
+          <div><h4 class="small muted" style="text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px">Implementation milestones</h4>
+            ${as.map(a => { const st = aStatus(a); return `<div class="list-row"><span class="status ${st}">${statusLabel[st]}</span><a href="#tl-${a.id}" class="grow">${a.id} · ${esc(a.title)}</a></div>`; }).join("")}</div>
+        </div>
+        <p style="margin-bottom:0"><b>🎯 Final result:</b> ${esc(p.result)}</p>
+      </div></details>`;
+  }).join("");
+}
+
+function renderKnowledge() {
+  $("#kmap").innerHTML = PLAN.knowledge.map(g => `
+    <div class="kgroup" style="margin-bottom:22px"><h3>${g.icon} ${esc(g.group)}</h3>
+      <div class="grid g4">${g.items.map(([t, what, analogy, where]) => {
+        const key = t; const r = S.ratings[key] ?? -1;
+        return `<details class="x knode" style="--c:${g.color}">
+          <summary><b>${esc(t)}</b><span class="chev">▶</span></summary>
+          <div style="padding:0 16px 14px">
+            <p style="margin:0 0 6px">${esc(what)}</p>
+            <p class="small muted" style="margin:0 0 6px">🔁 <b>.NET lens:</b> ${esc(analogy)}</p>
+            <div class="small">📍 Learned in <a href="#tl-${where}">${where}</a></div>
+            <div class="rating" data-key="${esc(key)}">${[0, 1, 2, 3, 4].map(n => `<button class="${n <= r ? "on" : ""}" data-n="${n}" title="rate ${n}">${n}</button>`).join("")}</div>
+          </div></details>`;
+      }).join("")}</div></div>`).join("");
+}
+
+function renderDashboard() {
+  const o = overall();
+  const doneA = PLAN.assignments.filter(a => aStatus(a) === "done").length;
+  const cur = currentAssignment();
+  const curPhase = cur ? PLAN.phases[cur.phase] : null;
+  const weeksDone = PLAN.weeks.filter(w => { const as = PLAN.assignments.filter(a => weekOf(a) === w.n); return as.length && as.every(a => aStatus(a) === "done"); }).length;
+  const dayText = today < 1 ? `Starts in ${1 - today} day${1 - today === 1 ? "" : "s"}` : today > PLAN.days ? "Program finished" : `Day ${today} / ${PLAN.days}`;
+  $("#dashStats").innerHTML = `
+    <div class="card stat" style="display:flex;gap:14px;align-items:center"><div class="ring" style="--p:${o.p}"><span>${o.p}%</span></div><div><div class="l">Overall</div><div class="small muted">${o.d}/${o.t} items</div></div></div>
+    <div class="card stat"><div class="v">${dayText}</div><div class="l">Program calendar</div><div class="bar" style="margin-top:8px"><i style="width:${pct(Math.min(Math.max(today, 0), PLAN.days), PLAN.days)}%"></i></div></div>
+    <div class="card stat"><div class="v">${doneA}<span class="muted" style="font-size:16px"> / ${PLAN.assignments.length}</span></div><div class="l">Assignments completed</div><div class="small muted">${weeksDone} / 8 weeks completed</div></div>
+    <div class="card stat"><div class="v" style="font-size:20px">${curPhase ? curPhase.icon + " " + esc(curPhase.name) : (today < 1 ? "⏳ Pre-program" : "—")}</div><div class="l">Current phase</div><div class="small muted">${cur ? `${cur.id}: ${esc(cur.title)}` : "Baseline assessment & setup"}</div></div>`;
+  $("#weeksRow").innerHTML = PLAN.weeks.map(w => {
+    const as = PLAN.assignments.filter(a => weekOf(a) === w.n);
+    const done = as.length && as.every(a => aStatus(a) === "done");
+    const isCur = today >= 1 && Math.ceil(today / 7) === w.n;
+    const p = pct(as.reduce((s, a) => s + aProgress(a).done, 0), as.reduce((s, a) => s + aProgress(a).total, 0));
+    return `<div class="wk ${done ? "done" : ""} ${isCur ? "current" : ""}"><b>W${w.n}</b><span class="small muted">${p}%</span></div>`;
+  }).join("");
+  const next = PLAN.assignments.filter(a => aStatus(a) !== "done").slice(0, 4);
+  $("#upcoming").innerHTML = next.map(a => {
+    const st = aStatus(a); const dueIn = a.end - today;
+    const when = dueIn < 0 ? `${-dueIn} day(s) overdue` : dueIn === 0 ? "due today" : `due in ${dueIn} day(s)`;
+    return `<div class="list-row"><span class="status ${st}">${statusLabel[st]}</span><div class="grow"><a href="#tl-${a.id}">${a.id}</a> ${esc(a.title)}<div class="small muted">${fmt(addDays(a.end - 1))} · ${when}</div></div></div>`;
+  }).join("") || `<div class="muted">All assignments completed 🎉</div>`;
+  $("#phaseBars").innerHTML = Object.entries(PLAN.phases).map(([k, ph]) => {
+    const as = PLAN.assignments.filter(a => a.phase === k);
+    const d = as.reduce((s, a) => s + aProgress(a).done, 0), t = as.reduce((s, a) => s + aProgress(a).total, 0);
+    return `<div style="display:flex;justify-content:space-between;font-size:14px"><span>${ph.icon} ${esc(ph.name)}</span><b>${pct(d, t)}%</b></div>
+      <div class="bar" style="--c:${ph.color};margin:4px 0 10px"><i style="width:${pct(d, t)}%"></i></div>`;
+  }).join("");
+  $("#sideRing").style.setProperty("--p", o.p);
+  $("#sideRing span").textContent = o.p + "%";
+  $("#dayPill").textContent = "📅 " + dayText;
+  $("#phasePill").textContent = curPhase ? `${curPhase.icon} ${curPhase.name}` : "⏳ Setup & baseline";
+}
+
+function renderQuestions() {
+  $("#questions").innerHTML = S.questions.map((q, i) => `
+    <div class="list-row"><input type="checkbox" data-q="${i}" ${q.done ? "checked" : ""}>
+      <span class="grow" style="${q.done ? "text-decoration:line-through;color:var(--muted)" : ""}">${esc(q.text)}</span>
+      <button class="x-btn" data-qdel="${i}" title="Delete">✕</button></div>`).join("") || `<div class="small muted">No questions yet.</div>`;
+}
+
+function renderIdeas() {
+  $("#ideaBoards").innerHTML = PLAN.ideaBoards.map(b => {
+    const mine = S.ideas[b.key] || [];
+    return `<div class="card"><h3>${b.title}</h3><div style="margin-top:10px">
+      ${mine.map((t, i) => `<div class="idea"><span class="grow">${esc(t)}</span><button class="x-btn" data-idel="${b.key}:${i}">✕</button></div>`).join("")}
+      ${b.seeds.map(t => `<div class="idea seed"><span class="grow muted">${esc(t)}</span><button class="x-btn" data-ikeep="${b.key}" data-text="${esc(t)}" title="Keep this idea">＋</button></div>`).join("")}
+      </div><div class="add-row"><input data-iin="${b.key}" placeholder="Add an idea…"><button class="btn primary" data-iadd="${b.key}">Add</button></div></div>`;
+  }).join("");
+}
+
+function refreshProgress() { renderTimeline(); renderProjects(); renderDashboard(); renderWeeks(); }
+
+/* =====================================================================
+   EVENTS
+   ===================================================================== */
+document.addEventListener("change", e => {
+  const t = e.target;
+  if (t.dataset.k) { S.checks[t.dataset.k] = t.checked; if (!t.checked) delete S.checks[t.dataset.k]; save(); refreshProgress(); }
+  if (t.dataset.q !== undefined) { S.questions[+t.dataset.q].done = t.checked; save(); renderQuestions(); }
+});
+document.addEventListener("toggle", e => {
+  const d = e.target;
+  if (d.dataset && d.dataset.aid) { S.open = S.open || {}; S.open[d.dataset.aid] = d.open; save(); }
+}, true);
+document.addEventListener("click", e => {
+  const t = e.target.closest("button");
+  if (!t) return;
+  if (t.classList.contains("chip")) showStack(+t.dataset.l, +t.dataset.i);
+  if (t.parentElement?.classList.contains("rating")) {
+    const key = t.parentElement.dataset.key, n = +t.dataset.n;
+    S.ratings[key] = S.ratings[key] === n ? n - 1 : n; save();
+    $$("button", t.parentElement).forEach(b => b.classList.toggle("on", +b.dataset.n <= S.ratings[key]));
+  }
+  if (t.dataset.qdel !== undefined) { S.questions.splice(+t.dataset.qdel, 1); save(); renderQuestions(); }
+  if (t.dataset.iadd) addIdea(t.dataset.iadd, $(`input[data-iin="${t.dataset.iadd}"]`).value);
+  if (t.dataset.ikeep) addIdea(t.dataset.ikeep, t.dataset.text);
+  if (t.dataset.idel) { const [k, i] = t.dataset.idel.split(":"); S.ideas[k].splice(+i, 1); save(); renderIdeas(); }
+});
+document.addEventListener("keydown", e => {
+  if (e.key !== "Enter") return;
+  if (e.target.id === "qInput") $("#qAdd").click();
+  if (e.target.dataset?.iin) addIdea(e.target.dataset.iin, e.target.value);
+});
+function addIdea(k, text) {
+  text = (text || "").trim(); if (!text) return;
+  (S.ideas[k] = S.ideas[k] || []).push(text); save(); renderIdeas();
+}
+$("#qAdd").onclick = () => { const v = $("#qInput").value.trim(); if (!v) return; S.questions.push({ text: v, done: false }); $("#qInput").value = ""; save(); renderQuestions(); };
+
+let notesTimer;
+$("#notes").value = S.notes;
+$("#notes").addEventListener("input", e => {
+  clearTimeout(notesTimer);
+  notesTimer = setTimeout(() => { S.notes = e.target.value; save(); const s = $("#notesSaved"); s.classList.add("show"); setTimeout(() => s.classList.remove("show"), 1200); }, 400);
+});
+
+$("#tlFilters").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  tlFilter = b.dataset.f; $$("#tlFilters .btn").forEach(x => x.classList.toggle("on", x === b)); renderTimeline();
+});
+$("#expandWeeks").onclick = () => { S.weeksTouched = true; $$("details.week").forEach(d => d.open = true); };
+$("#collapseWeeks").onclick = () => { S.weeksTouched = true; $$("details.week").forEach(d => d.open = false); };
+
+function applyTheme() {
+  const t = S.theme || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+  document.documentElement.dataset.theme = t;
+}
+$("#themeBtn").onclick = () => { S.theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark"; save(); applyTheme(); };
+
+$("#exportBtn").onclick = () => {
+  const blob = new Blob([JSON.stringify({ plan: PLAN.version, exported: new Date().toISOString(), state: S }, null, 2)], { type: "application/json" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `ai-engineering-progress-${new Date().toISOString().slice(0, 10)}.json`; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+$("#importBtn").onclick = () => $("#importFile").click();
+$("#importFile").onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try {
+    const data = JSON.parse(await f.text());
+    S = Object.assign(blank(), data.state || data); save(); location.reload();
+  } catch { alert("That file isn't a valid progress export."); }
+};
+$("#resetBtn").onclick = () => { if (confirm("Erase all checkboxes, notes, questions, ratings and ideas stored in this browser?")) { try { localStorage.removeItem(KEY); } catch { } S = blank(); location.reload(); } };
+
+$("#menuBtn").onclick = () => $("#sidebar").classList.toggle("open");
+$$("#sidebar a").forEach(a => a.addEventListener("click", () => $("#sidebar").classList.remove("open")));
+
+const spy = new IntersectionObserver(entries => {
+  entries.forEach(en => { if (en.isIntersecting) $$("#sidebar a").forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + en.target.id)); });
+}, { rootMargin: "-40% 0px -55% 0px" });
+$$("main section").forEach(s => spy.observe(s));
+
+/* =====================================================================
+   BOOT
+   ===================================================================== */
+applyTheme();
+$("#planVersion").textContent = PLAN.version;
+renderOverview(); renderWeeks(); renderTimeline(); renderStack(); renderProjects();
+renderKnowledge(); renderDashboard(); renderQuestions(); renderIdeas();
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+[project]
+name = "llm-internals"
+version = "0.1.0"
+description = "A01 lab: tokenization, sampling and local-vs-cloud model experiments"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "tiktoken>=0.8",          # OpenAI tokenizers (BPE)
+    "tokenizers>=0.21",       # Hugging Face fast tokenizers (Llama, Qwen, ...)
+    "huggingface-hub>=0.27",  # download tokenizer.json files
+    "openai>=1.60",
+    "anthropic>=0.45",
+    "ollama>=0.4",
+    "httpx>=0.28",
+    "pydantic>=2.10",
+    "pydantic-settings>=2.7",
+    "numpy>=2.1",
+    "rich>=13.9",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/llm_internals"]

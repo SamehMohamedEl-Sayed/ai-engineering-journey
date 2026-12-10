@@ -1,0 +1,54 @@
+# uv workspace root (think: a .sln + Directory.Build.props + Directory.Packages.props).
+# One shared .venv and one uv.lock for every Python member below.
+#   uv sync                 install/refresh everything
+#   uv run pytest           run tests
+#   uv run ruff check .     lint      |  uv run ruff format .  format
+#   uv run pyright          type-check (strict)
+
+[project]
+name = "ai-engineering"
+version = "0.1.0"
+description = "AI Engineering program workspace"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "llm-internals",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+# Listed explicitly: experiments/* also holds plain notebook/doc folders without a pyproject.
+members = ["experiments/llm-internals", "packages/*"]
+
+[tool.uv.sources]
+llm-internals = { workspace = true }
+
+[dependency-groups]
+dev = [
+    "ruff>=0.8",
+    "pyright>=1.1.390",
+    "pytest>=8.3",
+    "pytest-asyncio>=0.24",
+    "respx>=0.21",
+    "ipykernel>=6.29",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "ASYNC", "S", "RUF", "SIM", "PTH"]
+ignore = ["S101"]  # assert is fine in tests
+
+[tool.pyright]
+pythonVersion = "3.12"
+typeCheckingMode = "strict"
+venvPath = "."
+venv = ".venv"
+exclude = ["**/.venv", "**/node_modules", "**/__pycache__"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+markers = ["integration: hits real LLM providers or containers (deselect with -m 'not integration')"]

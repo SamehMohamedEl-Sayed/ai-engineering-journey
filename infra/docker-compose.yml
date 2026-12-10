@@ -1,0 +1,99 @@
+﻿# Shared local infrastructure for the AI Engineering program.
+#
+#   Core (always):        docker compose --env-file .env -f infra/docker-compose.yml up -d
+#   + optional services:  docker compose --env-file .env -f infra/docker-compose.yml --profile qdrant --profile messaging --profile observability up -d
+#   Stop (keeps data):    docker compose --env-file .env -f infra/docker-compose.yml down
+#
+# Ollama is NOT here on purpose: it runs natively on Windows so models can use
+# all 16 GB RAM instead of Docker Desktop's ~7.7 GB cap (see docs/adr/0001).
+# Containers reach it at http://host.docker.internal:11434.
+
+name: ai-eng
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: ai-eng-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-ai}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-ai_engineering}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: ai-eng-redis
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory", "256mb", "--maxmemory-policy", "allkeys-lru"]
+    ports:
+      - "127.0.0.1:6379:6379"
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  # --- Week 3: vector DB comparison ---------------------------------------
+  qdrant:
+    profiles: ["qdrant"]
+    image: qdrant/qdrant:latest
+    container_name: ai-eng-qdrant
+    ports:
+      - "127.0.0.1:6333:6333"   # REST + dashboard at /dashboard
+      - "127.0.0.1:6334:6334"   # gRPC
+    volumes:
+      - qdrantdata:/qdrant/storage
+    restart: unless-stopped
+
+  # --- Week 3+: async ingestion, .NET <-> Python events ---------------------
+  rabbitmq:
+    profiles: ["messaging"]
+    image: rabbitmq:3-management-alpine
+    container_name: ai-eng-rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:-ai}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:?set RABBITMQ_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:5672:5672"
+      - "127.0.0.1:15672:15672" # management UI
+    volumes:
+      - rabbitdata:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  # --- Week 6+: LLM tracing (OTLP) -------------------------------------------
+  phoenix:
+    profiles: ["observability"]
+    image: arizephoenix/phoenix:latest
+    container_name: ai-eng-phoenix
+    ports:
+      - "127.0.0.1:6006:6006"   # UI + OTLP/HTTP at /v1/traces
+      - "127.0.0.1:4317:4317"   # OTLP/gRPC
+    volumes:
+      - phoenixdata:/mnt/data
+    environment:
+      PHOENIX_WORKING_DIR: /mnt/data
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  redisdata:
+  qdrantdata:
+  rabbitdata:
+  phoenixdata:
