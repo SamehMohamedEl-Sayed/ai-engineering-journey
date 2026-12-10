@@ -19,7 +19,7 @@
 ![Progress](https://img.shields.io/badge/assignments-0%2F19-lightgrey)
 ![Projects](https://img.shields.io/badge/projects-0%2F5-lightgrey)
 
-[Roadmap](AI-ENGINEERING-ROADMAP.md) · [Progress](AI-ENGINEERING-PROGRESS.md) · [Decisions](AI-ENGINEERING-DECISIONS.md) · [Resources](AI-ENGINEERING-RESOURCES.md) · [Interactive guide](AI-ENGINEERING-GUIDE.html)
+[Roadmap](AI-ENGINEERING-ROADMAP.md) · [Progress](AI-ENGINEERING-PROGRESS.md) · [Tutorials](tutorials) · [Decisions](AI-ENGINEERING-DECISIONS.md) · [Resources](AI-ENGINEERING-RESOURCES.md) · [Interactive guide](AI-ENGINEERING-GUIDE.html)
 
 </div>
 
@@ -252,6 +252,7 @@ ai-engineering-journey/
 │   ├── concepts/                   concept explainers for .NET engineers
 │   ├── diagrams/                   Mermaid diagram sources
 │   └── learning-notes/             day-by-day notes
+├── tutorials/                      per-session quick-start guides (what to do next)
 ├── projects/                       the five portfolio projects (Python + .NET)
 ├── experiments/                    focused experiments with measured results
 ├── packages/                       shared Python libraries (e.g. llmkit)
