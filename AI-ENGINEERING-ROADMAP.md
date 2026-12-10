@@ -7,6 +7,7 @@
 > | [AI-ENGINEERING-PROGRESS.md](AI-ENGINEERING-PROGRESS.md) | Live tracker: assignments, milestones, proficiency, gaps, next steps |
 > | [AI-ENGINEERING-DECISIONS.md](AI-ENGINEERING-DECISIONS.md) | Architecture decisions (ADR index) and decision log |
 > | [AI-ENGINEERING-RESOURCES.md](AI-ENGINEERING-RESOURCES.md) | Reading list and references per phase |
+> | [tutorials/](tutorials) | Per-session quick-starts: exactly what to do in the next session |
 > | [AI-ENGINEERING-GUIDE.html](AI-ENGINEERING-GUIDE.html) | Interactive visual dashboard (open in a browser). Its `PLAN` data mirrors sections 3–5 here and changes together with this file |
 
 | Field | Value |
@@ -253,6 +254,8 @@ starts, so they can adapt to how the previous one went.
 
 ## 6. Review & publishing cadence
 
+**Every session:** start from the day's file in [`tutorials/`](tutorials); at the end the mentor updates the tracker and writes the next session's tutorial.
+
 **Every 3 days (assignment due date):**
 1. Mentor review against the acceptance criteria; result recorded in [AI-ENGINEERING-PROGRESS.md](AI-ENGINEERING-PROGRESS.md).
 2. Update docs: project README, learning notes in `docs/learning-notes/`, decisions, and the HTML guide if the plan changed.
@@ -271,3 +274,4 @@ starts, so they can adapt to how the previous one went.
 | 2026-12-10 | Start date set: Day 1 = 2026-12-11. First checkpoint (A01 due) = Day 3 = 2026-12-13. |
 | 2026-12-10 | Environment installed (uv, Python 3.12, Ollama + 4 models, Postgres/pgvector, Redis). Interactive HTML guide added. |
 | 2026-12-10 | Repo restructured as public portfolio `ai-engineering-journey`; tracker split into PROGRESS / DECISIONS / RESOURCES files. |
+| 2026-12-10 | Published to GitHub (public). Added `tutorials/` with session quick-starts 00–03. |

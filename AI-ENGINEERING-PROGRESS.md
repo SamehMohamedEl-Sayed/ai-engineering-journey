@@ -8,6 +8,7 @@
 | **Current day** | 0 (pre-program). Day 1 = 2026-12-11 |
 | **Current phase** | Phase 0: environment setup & baseline |
 | **Current assignment** | A01 starts 2026-12-11 (due 2026-12-13) |
+| **Today's tutorial** | [tutorials/01-day-01](tutorials/01-day-01-tokens-and-the-forward-pass.md) |
 | **Overall** | ![progress](https://img.shields.io/badge/progress-0%25-lightgrey) 0 / 19 assignments |
 
 ## Assignments
@@ -62,7 +63,7 @@ Legend: ⬜ not started · 🟦 in progress · ⏳ submitted / awaiting review �
 
 ## Topics
 
-- **Completed:** environment setup (uv, Python 3.12, Ollama, Postgres/pgvector, Redis).
+- **Completed:** environment setup (uv, Python 3.12, Ollama + 4 local models, Postgres/pgvector, Redis, GitHub CLI); public repo published.
 - **In progress:** none.
 - **Pending:** Phases 1–7 (see roadmap).
 

@@ -56,7 +56,7 @@ def main() -> int:
 
     width = max(len(name) for name, _, _ in results)
     for name, ok, detail in results:
-        mark = "OK  " if ok else "FAIL"
+        mark = "OK  " if ok else ("TODO" if name.endswith("_API_KEY") else "FAIL")
         print(f"[{mark}] {name.ljust(width)}  {detail}")
 
     return 0 if all(ok for name, ok, _ in results if not name.endswith("_API_KEY")) else 1
