@@ -2,12 +2,11 @@
 
 Everything is installed and verified (2026-12-10). This page is your cheat sheet.
 
-## ⚡ Start of every session (2 minutes)
+## Start of every session (2 minutes)
 
 Open a PowerShell terminal in the repo folder:
 
 ```powershell
-cd C:\Data\AI\AI-Engineering
 docker compose --env-file .env -f infra/docker-compose.yml up -d     # Postgres + Redis
 uv run python scripts/verify-env.py                                   # everything green?
 code .                                                                # VS Code
@@ -15,7 +14,7 @@ code .                                                                # VS Code
 
 Ollama starts with Windows (tray icon). If `verify-env` says Ollama is down: start the **Ollama** app from the Start menu.
 
-## 🛑 End of every session
+## End of every session
 
 ```powershell
 git status                      # what changed?
@@ -48,7 +47,7 @@ Local models: `qwen3:4b` (best quality, slowest), `llama3.2:3b` (balanced), `gem
 | Lint / format | analyzers / `dotnet format` | `uv run ruff check .` / `uv run ruff format .` |
 | Type check | nullable warnings | `uv run pyright` |
 
-## 🔑 One-time: API keys (needed from Day 2)
+## One-time: API keys (needed from Day 2)
 
 1. Create keys at platform.openai.com and console.anthropic.com.
 2. **Set a monthly spend limit** in both consoles ($20–30 is plenty).
@@ -57,7 +56,7 @@ Local models: `qwen3:4b` (best quality, slowest), `llama3.2:3b` (balanced), `gem
 
 Never paste keys into chat, code, or commits. `.env` is git-ignored.
 
-## 🧯 Troubleshooting
+## Troubleshooting
 
 | Symptom | Fix |
 | --- | --- |
