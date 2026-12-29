@@ -1,6 +1,6 @@
 # AI Engineering Journey
 
-[![checks](https://github.com/SamehMohamedEl-Sayed/ai-engineering-journey/actions/workflows/checks.yaml/badge.svg)](https://github.com/SamehMohamedEl-Sayed/ai-engineering-journey/actions/workflows/checks.yaml)
+[![checks](https://github.com/SamehNajim/ai-engineering-journey/actions/workflows/checks.yaml/badge.svg)](https://github.com/SamehNajim/ai-engineering-journey/actions/workflows/checks.yaml)
 ![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB)
 ![.NET 10](https://img.shields.io/badge/.NET-10-512BD4)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -162,7 +162,7 @@ the .NET 10 SDK.
 
 ```powershell
 # 1. Clone
-git clone https://github.com/SamehMohamedEl-Sayed/ai-engineering-journey.git
+git clone https://github.com/SamehNajim/ai-engineering-journey.git
 cd ai-engineering-journey
 
 # 2. Configure (fill in API keys and choose passwords)
@@ -200,7 +200,7 @@ the plan. Download it and open it in a browser.
 
 ## Related work
 
-[AIAgent](https://github.com/SamehMohamedEl-Sayed/AIAgent) is a separate agent
+[AIAgent](https://github.com/SamehNajim/AIAgent) is a separate agent
 platform written entirely in .NET.
 
 ## License
