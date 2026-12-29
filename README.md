@@ -1,73 +1,36 @@
-<div align="center">
+# AI Engineering Journey
 
-# 🧠 AI Engineering Journey
+[![checks](https://github.com/SamehMohamedEl-Sayed/ai-engineering-journey/actions/workflows/checks.yaml/badge.svg)](https://github.com/SamehMohamedEl-Sayed/ai-engineering-journey/actions/workflows/checks.yaml)
+![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB)
+![.NET 10](https://img.shields.io/badge/.NET-10-512BD4)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-### From Senior .NET Engineer to AI Engineer in 8 weeks, in public
+An 8-week program that takes a .NET backend engineer into AI engineering. It covers
+how language models work, retrieval (RAG), agents, the Model Context Protocol (MCP),
+evaluation and running AI services in production.
 
-**LLM internals · LLM application engineering · RAG · AI agents · MCP · multi-agent systems · production AI**
+Python is used where the AI libraries are, and .NET where the business systems are.
+Each project has to show the two working together.
 
-![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
-![.NET](https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
-![LangGraph](https://img.shields.io/badge/LangGraph-1C3C3C?logo=langchain&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/pgvector-PostgreSQL_16-4169E1?logo=postgresql&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
-![MCP](https://img.shields.io/badge/MCP-Model_Context_Protocol-black)
-![License](https://img.shields.io/badge/license-MIT-green)
+[Roadmap](AI-ENGINEERING-ROADMAP.md) | [Progress](AI-ENGINEERING-PROGRESS.md) | [Tutorials](tutorials) | [Decisions](AI-ENGINEERING-DECISIONS.md) | [Resources](AI-ENGINEERING-RESOURCES.md)
 
-![Status](https://img.shields.io/badge/status-Week_1_starting-blue)
-![Progress](https://img.shields.io/badge/assignments-0%2F19-lightgrey)
-![Projects](https://img.shields.io/badge/projects-0%2F5-lightgrey)
+## Status
 
-[Roadmap](AI-ENGINEERING-ROADMAP.md) · [Progress](AI-ENGINEERING-PROGRESS.md) · [Tutorials](tutorials) · [Decisions](AI-ENGINEERING-DECISIONS.md) · [Resources](AI-ENGINEERING-RESOURCES.md) · [Interactive guide](AI-ENGINEERING-GUIDE.html)
+The plan, tutorials and local environment are ready. None of the five projects is
+built yet. Each one is published here when it works, with tests and setup steps, and
+[the progress tracker](AI-ENGINEERING-PROGRESS.md) shows where things stand.
 
-</div>
+## Starting point
 
----
+Senior .NET engineer with 10+ years in backend and distributed systems.
 
-## 📌 Contents
-
-- [Why this repository](#-why-this-repository)
-- [Background](#-background)
-- [The 8-week roadmap](#️-the-8-week-roadmap)
-- [Projects](#️-projects)
-- [Architecture](#-architecture)
-- [Technology stack](#-technology-stack)
-- [Milestones](#-milestones)
-- [Key decisions & lessons learned](#-key-decisions--lessons-learned)
-- [Run it locally](#-run-it-locally)
-- [Repository structure](#-repository-structure)
-- [Future improvements](#-future-improvements)
-
-## 🎯 Why this repository
-
-Calling an LLM API is easy. **Engineering** reliable AI products is not: measured retrieval quality,
-agents that stay within budgets and permissions, traces that explain a wrong answer, evals that
-block a bad prompt in CI.
-
-This repository documents an intensive 8-week program to build those skills. It is **real code, built
-progressively**, with the architecture decisions, failure scenarios and lessons that come with it.
-Every project combines **Python** (where the AI ecosystem lives) with **.NET** (where many enterprise
-systems live), and shows how the two work together.
-
-> 🧭 Following a similar path? The [roadmap](AI-ENGINEERING-ROADMAP.md), [reading list](resources/recommended-reading.md)
-> and the [interactive guide](AI-ENGINEERING-GUIDE.html) (download and open it in a browser) are written to be reusable.
-
-## 👤 Background
-
-Senior .NET engineer with **12+ years** building distributed systems: C#, ASP.NET Core, microservices,
-Clean Architecture & DDD, RabbitMQ, Redis, SQL Server, EF Core, Docker, Kubernetes, Elasticsearch,
-observability and CI/CD.
-
-| Starting point | Target |
+| Already used in .NET | Applied here to |
 | --- | --- |
-| Production .NET microservices | AI services integrated into .NET systems |
-| Distributed-systems patterns (sagas, outbox, retries) | Agentic workflows with durable state and human approval |
-| Search & data (SQL, Elasticsearch) | Embeddings, vector search, hybrid retrieval, reranking |
-| Observability & CI/CD | LLM tracing, evaluation pipelines, eval-gated releases |
-| | **Roles:** AI Engineer · Agentic AI Engineer · AI Solutions Architect |
+| Sagas, outbox and retries | Agent workflows with durable state and human approval |
+| SQL and Elasticsearch | Embeddings, vector search, hybrid retrieval and reranking |
+| Logging, metrics and CI/CD | Model call tracing, evaluation pipelines and release gates |
 
-## 🗺️ The 8-week roadmap
+## Roadmap
 
 ```mermaid
 gantt
@@ -100,23 +63,22 @@ gantt
 | 7 | Production AI | Guardrails, red-teaming, caching, model routing, CI eval gates |
 | 8 | Deployment · advanced · portfolio | **P5** on Kubernetes; LoRA & quantization labs |
 
-Full detail, including every three-day assignment with acceptance criteria: **[AI-ENGINEERING-ROADMAP.md](AI-ENGINEERING-ROADMAP.md)**.
+The [full roadmap](AI-ENGINEERING-ROADMAP.md) lists every assignment with its
+acceptance criteria.
 
-## 🏗️ Projects
-
-Each project builds on the previous one and is published when it works, with tests and setup instructions.
+## Projects
 
 | # | Project | Business problem | Highlights | Status |
 | :-: | --- | --- | --- | :-: |
-| 1 | [AI Chat API](projects/01-ai-chat-api) | Internal support assistant API | SSE streaming · structured outputs · tool calling · token budgets · .NET BFF | 🗓️ Week 2 |
-| 2 | [Enterprise RAG](projects/02-enterprise-rag) | Answer questions over company documents with citations | Ingestion via RabbitMQ · hybrid search (pgvector + FTS) · reranking · ACLs · Ragas evals | 🗓️ Week 3 |
-| 3 | [Custom AI Agent](projects/03-custom-ai-agent) | Ops assistant over orders DB and APIs | Loop from scratch vs LangGraph · memory · checkpoints · MCP (Python + C#) | 🗓️ Weeks 4–5 |
-| 4 | [Multi-Agent System](projects/04-multi-agent-system) | Customer-claim processing | Supervisor + specialists · human approval via .NET API · failure injection | 🗓️ Weeks 5–6 |
-| 5 | [Enterprise AI Platform](projects/05-enterprise-ai-platform) | Run it all in production | YARP gateway · guardrails · semantic cache · OTel + Phoenix · eval-gated CI/CD · k8s | 🗓️ Weeks 6–8 |
+| 1 | [AI Chat API](projects/01-ai-chat-api) | Internal support assistant API | SSE streaming · structured outputs · tool calling · token budgets · .NET BFF | Planned, week 2 |
+| 2 | [Enterprise RAG](projects/02-enterprise-rag) | Answer questions over company documents with citations | Ingestion via RabbitMQ · hybrid search (pgvector + FTS) · reranking · ACLs · Ragas evals | Planned, week 3 |
+| 3 | [Custom AI Agent](projects/03-custom-ai-agent) | Ops assistant over orders DB and APIs | Loop from scratch vs LangGraph · memory · checkpoints · MCP (Python + C#) | Planned, weeks 4–5 |
+| 4 | [Multi-Agent System](projects/04-multi-agent-system) | Customer-claim processing | Supervisor + specialists · human approval via .NET API · failure injection | Planned, weeks 5–6 |
+| 5 | [Enterprise AI Platform](projects/05-enterprise-ai-platform) | Run it all in production | YARP gateway · guardrails · semantic cache · OTel + Phoenix · eval-gated CI/CD · k8s | Planned, weeks 6–8 |
 
-## 🧩 Architecture
+## Target architecture
 
-Target architecture that the five projects converge on:
+This is where the five projects are meant to end up, not what runs today.
 
 ```mermaid
 flowchart LR
@@ -166,7 +128,7 @@ flowchart LR
 **How .NET and Python talk:** HTTP/JSON with OpenAPI contracts, Server-Sent Events for token streaming,
 RabbitMQ for async work, MCP for agent tools, and W3C trace context so one request is one trace across both runtimes.
 
-## 🧰 Technology stack
+## Technology
 
 | Layer | Technologies |
 | --- | --- |
@@ -180,23 +142,10 @@ RabbitMQ for async work, MCP for agent tools, and W3C trace context so one reque
 | Quality & ops | OpenTelemetry · Arize Phoenix · Ragas · pytest evals · Presidio · k6 |
 | Delivery | Docker Compose · Kubernetes · GitHub Actions |
 
-Why these choices (and what was rejected): [ADR-0001](docs/architecture/adr/0001-technology-stack.md).
+[ADR-0001](docs/architecture/adr/0001-technology-stack.md) records why these were
+chosen and what was rejected.
 
-## 🏁 Milestones
-
-- [x] Environment: uv, Python 3.12, Ollama + local models, Postgres/pgvector, Redis (Dec 10)
-- [ ] Week 1: LLM internals lab & `llmkit` library
-- [ ] Week 2: P1 AI Chat API
-- [ ] Week 3: P2 Enterprise RAG with eval report
-- [ ] Week 4: agent from scratch + LangGraph comparison
-- [ ] Week 5: P3 Custom Agent + MCP servers
-- [ ] Week 6: P4 Multi-Agent System
-- [ ] Week 7: production hardening (security, guardrails, cost)
-- [ ] Week 8: P5 platform on Kubernetes · fine-tuning & quantization labs
-
-Live status: [AI-ENGINEERING-PROGRESS.md](AI-ENGINEERING-PROGRESS.md).
-
-## 💡 Key decisions & lessons learned
+## Main decisions
 
 | Decision | Reasoning |
 | --- | --- |
@@ -206,12 +155,10 @@ Live status: [AI-ENGINEERING-PROGRESS.md](AI-ENGINEERING-PROGRESS.md).
 | Agents built from scratch before LangGraph | Understand the loop, then judge what a framework adds |
 | Ollama native, data services in Docker | Docker Desktop's memory cap shouldn't be shared with model weights |
 
-All decisions: [AI-ENGINEERING-DECISIONS.md](AI-ENGINEERING-DECISIONS.md). Lessons learned are added
-per project and in [docs/learning-notes](docs/learning-notes) as the program progresses.
+## Run it locally
 
-## 🚀 Run it locally
-
-**Prerequisites:** Windows/macOS/Linux, Docker Desktop, [uv](https://docs.astral.sh/uv/), [Ollama](https://ollama.com), .NET 10 SDK.
+You need Docker, [uv](https://docs.astral.sh/uv/), [Ollama](https://ollama.com) and
+the .NET 10 SDK.
 
 ```powershell
 # 1. Clone
@@ -234,47 +181,28 @@ docker compose --env-file .env -f infra/docker-compose.yml up -d
 uv run python scripts/verify-env.py
 ```
 
-On macOS/Linux, install `uv` and Ollama with their official installers, then run steps 4–6.
-Each project folder has its own run instructions.
+On macOS or Linux, install uv and Ollama with their own installers and skip step 3.
 
-## 📁 Repository structure
+## Repository layout
 
 ```text
-ai-engineering-journey/
-├── README.md                       you are here
-├── AI-ENGINEERING-ROADMAP.md       the 8-week plan and every 3-day assignment
-├── AI-ENGINEERING-PROGRESS.md      live progress tracker
-├── AI-ENGINEERING-DECISIONS.md     ADR index + decision log
-├── AI-ENGINEERING-RESOURCES.md     resources + .NET ↔ Python cheat sheet
-├── AI-ENGINEERING-GUIDE.html       interactive visual guide (open in a browser)
-├── docs/
-│   ├── architecture/adr/           architecture decision records
-│   ├── concepts/                   concept explainers for .NET engineers
-│   ├── diagrams/                   Mermaid diagram sources
-│   └── learning-notes/             day-by-day notes
-├── tutorials/                      per-session quick-start guides (what to do next)
-├── projects/                       the five portfolio projects (Python + .NET)
-├── experiments/                    focused experiments with measured results
-├── packages/                       shared Python libraries (e.g. llmkit)
-├── infra/                          Docker Compose stack
-├── scripts/                        setup and verification scripts
-└── resources/recommended-reading.md
+tutorials/      Step-by-step guides for each session
+projects/       The five projects (Python and .NET)
+experiments/    Small experiments with measured results
+packages/       Shared Python libraries
+docs/           Decisions, concepts, diagrams and notes
+infra/          Docker Compose for PostgreSQL with pgvector, and Redis
+scripts/        Setup and verification
 ```
 
-## 🔭 Future improvements
+[AI-ENGINEERING-GUIDE.html](AI-ENGINEERING-GUIDE.html) is an interactive version of
+the plan. Download it and open it in a browser.
 
-- Reinforcement fine-tuning / DPO on a narrow task
-- Agent evaluation at scale with simulated users
-- Realtime voice agents
-- Cloud deployment (Azure Container Apps / AKS) with managed secrets
-- Agent-to-agent protocols beyond MCP
+## Related work
 
----
+[AIAgent](https://github.com/SamehMohamedEl-Sayed/AIAgent) is a separate agent
+platform written entirely in .NET.
 
-<div align="center">
+## License
 
-**Built in public, one assignment at a time.** Feedback and suggestions are welcome via issues.
-
-Licensed under the [MIT License](LICENSE).
-
-</div>
+[MIT](LICENSE)
