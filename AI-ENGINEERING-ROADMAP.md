@@ -12,7 +12,7 @@
 
 | Field | Value |
 | --- | --- |
-| Learner | Senior .NET engineer, 10+ years (C#, .NET, microservices, DDD, Kubernetes) |
+| Author | Lead .NET engineer, 10+ years (C#, .NET, microservices, DDD) |
 | Program start date (Day 1) | **2026-12-11** |
 | Program end date (Day 56) | 2027-02-04 |
 | Time budget assumed | ~4–5 focused hours/day. If it's lower, we stretch, not skip. |
